@@ -5,8 +5,15 @@
 
 **Elias De Jesús** · manuscript dated 14 December 2026
 
-The manuscript is published on Zenodo:
-**<https://doi.org/10.5281/zenodo.25209698>**
+The manuscript is published in two places:
+
+| Venue | Identifier |
+| --- | --- |
+| Zenodo | [doi:10.5281/zenodo.25209698](https://doi.org/10.5281/zenodo.25209698) |
+| Hexagon Math | [hexagon:2612.02137v1](https://hexagonmath.org/2612.02137v1) |
+
+Both carry the same 11-page manuscript; the Hexagon copy adds that venue's
+identifier stamp to the first page.
 
 For coprime integers `p > q ≥ 2` and every nonzero real `ξ`, the fractional
 parts of `ξ(p/q)ⁿ` escape every closed arc of length `1/p` infinitely often.
@@ -120,7 +127,9 @@ Cite the manuscript, not this repository:
 ```
 
 `10.5281/zenodo.25209698` is the DOI of this version. The concept DOI
-`10.5281/zenodo.25209697` always resolves to the latest version.
+`10.5281/zenodo.25209697` always resolves to the latest version. The same
+manuscript is also available as `hexagon:2612.02137v1` at
+<https://hexagonmath.org/2612.02137v1>.
 
 [`CITATION.cff`](CITATION.cff) carries the same metadata in machine-readable
 form.
@@ -141,6 +150,6 @@ material is redistributed here; cited works remain under their own terms.
 
 ## Status
 
-The manuscript is published; this repository is the supporting material. The
-Zenodo record carries the PDF, so the LaTeX source and the verification scripts
-are distributed here. See [CHANGELOG.md](CHANGELOG.md).
+The manuscript is published on Zenodo and in Hexagon Math; this repository is
+the supporting material. The Zenodo record carries the PDF, so the LaTeX source
+and the verification scripts are distributed here. See [CHANGELOG.md](CHANGELOG.md).

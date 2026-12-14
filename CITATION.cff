@@ -48,3 +48,8 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25209697
     description: Concept DOI of the manuscript, resolving to the latest version
+  - type: other
+    value: hexagon:2612.02137v1
+    description: >-
+      Hexagon Math identifier of the same manuscript,
+      https://hexagonmath.org/2612.02137v1

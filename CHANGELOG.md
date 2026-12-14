@@ -10,6 +10,11 @@ and the Critical Width for Rational Powers*, Zenodo,
 `10.5281/zenodo.25209697` resolves to the latest version. The PDF in `paper/`
 is byte-identical to the file deposited on Zenodo.
 
+The same manuscript is published in Hexagon Math as `hexagon:2612.02137v1`
+(<https://hexagonmath.org/2612.02137v1>, math.NT, CC BY 4.0). That copy is the
+same 11 pages with the venue's identifier stamp added to the first page; the
+text is otherwise identical.
+
 The Zenodo record carries the PDF only, so the LaTeX source and the
 verification scripts are distributed from this repository.
 
