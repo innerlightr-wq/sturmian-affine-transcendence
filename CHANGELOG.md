@@ -37,6 +37,23 @@ been created, and this repository has no remote yet.
   distinction between his unconditional irrationality result and his conditional
   transcendence corollary, is unchanged.
 
+### Page 2, historical comparison
+
+Clarified that Stephan's two excluded open intervals, and the measure
+`1 − 2q²/(p(p+q))`, refer to the parameter `{(p − q)s}` of his depth-one
+criterion. In the position coordinate they are `2(p − q)` intervals, six at
+`5/2`, and criteria of larger depth cover further positions. The distinction
+from the all-positions theorem proved here, and from the asymptotic escape
+count of Corollary 8, is unchanged.
+
+### Licensing
+
+Dual licensing was made explicit. The manuscript and its LaTeX source are under
+CC BY 4.0; the verification scripts and their recorded outputs are under MIT.
+Full texts are in `LICENSES/`, each directory carries a `LICENSE` note, every
+script carries an SPDX identifier, and `CITATION.cff` declares both. Copyright
+(c) 2026 Elias De Jesús.
+
 ### Verification
 
 `verify_ternary.py` and its reference output were added, together with

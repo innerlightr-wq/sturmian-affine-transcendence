@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Elias De Jesús
 """Finite identity checks for Sturmian-Affine-Transcendence.tex. Python 3.9+."""
 from collections import Counter, defaultdict
 from fractions import Fraction as F

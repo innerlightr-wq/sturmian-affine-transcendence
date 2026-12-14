@@ -32,6 +32,7 @@ disabled.
 | [`paper/main.tex`](paper/main.tex) | complete LaTeX source, self-contained |
 | [`paper/Sturmian-Affine.pdf`](paper/Sturmian-Affine.pdf) | the manuscript, 14 pages |
 | [`verification/`](verification/) | the four check scripts, their reference outputs and [notes](verification/README.md) |
+| [`LICENSE`](LICENSE) | the dual-licence statement (CC BY 4.0 for the paper, MIT for the code) |
 
 ## What the checks cover
 
@@ -88,6 +89,20 @@ positive lower density nor a fixed escape distance.
 
 This work has not been peer reviewed, and nothing here is machine-checked in a
 proof assistant.
+
+## Licensing
+
+Two licences apply, split by directory. Copyright (c) 2026 Elias De Jesús.
+
+| Material | Licence |
+| --- | --- |
+| `paper/main.tex`, `paper/Sturmian-Affine.pdf` | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| `verification/*.py` and their recorded outputs | [MIT](LICENSES/MIT.txt) |
+| `README.md`, `CHANGELOG.md`, `CITATION.cff`, workflow | CC BY 4.0 |
+
+Each directory carries its own `LICENSE` note and every script carries an SPDX
+identifier. See [LICENSE](LICENSE) for the full statement. No third-party
+material is redistributed here; cited works remain under their own terms.
 
 ## Status
 

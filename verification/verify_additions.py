@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Elias De Jesús
 """Exact examples for the two explanatory deductions added to the preprint.
 Standard library only. Run without -O. No claim about limits follows."""
 from fractions import Fraction as F

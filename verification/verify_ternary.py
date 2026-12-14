@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Elias De Jesús
 """Exact finite checks of the ternary summands for the real and 3-adic norms.
 
 For k = floor(log2(3**j)), the real summand is 3**(j-1)/2**k.

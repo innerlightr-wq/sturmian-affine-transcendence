@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Elias De Jesús
 """Run each finite check independently and compare stdout to its reference."""
 import difflib
 from pathlib import Path

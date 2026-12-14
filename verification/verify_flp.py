@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Elias De Jesús
 """Exact finite tests for the FLP proof draft. Run with Python 3.9+ and assertions enabled."""
 from fractions import Fraction as F
 from itertools import product

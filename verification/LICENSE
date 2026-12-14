@@ -1,0 +1,8 @@
+SPDX-License-Identifier: MIT
+Copyright (c) 2026 Elias De Jesús
+
+The verification scripts in this directory are licensed under the MIT License.
+See ../LICENSES/MIT.txt
+
+The reference outputs (*.txt) are the recorded output of those scripts and are
+covered by the same licence.
