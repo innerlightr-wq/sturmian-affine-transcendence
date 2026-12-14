@@ -1,12 +1,17 @@
 # Changelog
 
-## Unreleased
+## v1.0.0 — 14 December 2026
 
-Initial public preparation of the manuscript *Transcendence of Sturmian affine
-series and the critical width for rational powers* and its finite checks.
+First public release, accompanying the published manuscript.
 
-The manuscript is to be deposited on Zenodo first. No DOI, release or tag has
-been created, and this repository has no remote yet.
+**Manuscript:** Elias De Jesús (2026), *Transcendence of Sturmian Affine Series
+and the Critical Width for Rational Powers*, Zenodo,
+<https://doi.org/10.5281/zenodo.25209698>. The concept DOI
+`10.5281/zenodo.25209697` resolves to the latest version. The PDF in `paper/`
+is byte-identical to the file deposited on Zenodo.
+
+The Zenodo record carries the PDF only, so the LaTeX source and the
+verification scripts are distributed from this repository.
 
 ### Corrections since the 14 December 2026 build
 

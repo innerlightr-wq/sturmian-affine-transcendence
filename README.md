@@ -1,6 +1,12 @@
 # Transcendence of Sturmian affine series and the critical width for rational powers
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25209698.svg)](https://doi.org/10.5281/zenodo.25209698)
+[![checks](https://github.com/innerlightr-wq/sturmian-affine-transcendence/actions/workflows/checks.yml/badge.svg)](https://github.com/innerlightr-wq/sturmian-affine-transcendence/actions/workflows/checks.yml)
+
 **Elias De Jesús** · manuscript dated 14 December 2026
+
+The manuscript is published on Zenodo:
+**<https://doi.org/10.5281/zenodo.25209698>**
 
 For coprime integers `p > q ≥ 2` and every nonzero real `ξ`, the fractional
 parts of `ξ(p/q)ⁿ` escape every closed arc of length `1/p` infinitely often.
@@ -93,6 +99,32 @@ positive lower density nor a fixed escape distance.
 This work has not been peer reviewed, and nothing here is machine-checked in a
 proof assistant.
 
+## Citation
+
+Cite the manuscript, not this repository:
+
+> Elias De Jesús. (2026). *Transcendence of Sturmian Affine Series and the
+> Critical Width for Rational Powers*. Zenodo.
+> <https://doi.org/10.5281/zenodo.25209698>
+
+```bibtex
+@misc{DeJesus2026SturmianAffine,
+  author       = {De Jes\'us, Elias},
+  title        = {Transcendence of {S}turmian Affine Series and the
+                  Critical Width for Rational Powers},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25209698},
+  url          = {https://doi.org/10.5281/zenodo.25209698}
+}
+```
+
+`10.5281/zenodo.25209698` is the DOI of this version. The concept DOI
+`10.5281/zenodo.25209697` always resolves to the latest version.
+
+[`CITATION.cff`](CITATION.cff) carries the same metadata in machine-readable
+form.
+
 ## Licensing
 
 Two licences apply, split by directory. Copyright (c) 2026 Elias De Jesús.
@@ -109,5 +141,6 @@ material is redistributed here; cited works remain under their own terms.
 
 ## Status
 
-The manuscript is intended for deposit on Zenodo first; this repository is the
-supporting material and carries no DOI yet. See [CHANGELOG.md](CHANGELOG.md).
+The manuscript is published; this repository is the supporting material. The
+Zenodo record carries the PDF, so the LaTeX source and the verification scripts
+are distributed here. See [CHANGELOG.md](CHANGELOG.md).

@@ -1,5 +1,7 @@
 cff-version: 1.2.0
-message: If you refer to this work, please cite the manuscript below.
+message: >-
+  If you use this work, please cite the manuscript given under
+  preferred-citation, not this repository.
 title: >-
   Transcendence of Sturmian affine series and the critical width for rational
   powers — manuscript source and finite checks
@@ -8,6 +10,9 @@ abstract: >-
   built PDF, and exact finite computations that illustrate identities used in
   the proofs.
 type: software
+version: 1.0.0
+date-released: 2026-12-14
+repository-code: https://github.com/innerlightr-wq/sturmian-affine-transcendence
 license:
   - CC-BY-4.0
   - MIT
@@ -24,10 +29,22 @@ keywords:
 preferred-citation:
   type: manuscript
   title: >-
-    Transcendence of Sturmian affine series and the critical width for rational
-    powers
+    Transcendence of Sturmian Affine Series and the Critical Width for Rational
+    Powers
   authors:
     - family-names: De Jesús
       given-names: Elias
   year: 2026
   month: 12
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.25209698
+  url: https://doi.org/10.5281/zenodo.25209698
+  license: CC-BY-4.0
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25209698
+    description: DOI of the published manuscript (this version)
+  - type: doi
+    value: 10.5281/zenodo.25209697
+    description: Concept DOI of the manuscript, resolving to the latest version
