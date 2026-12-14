@@ -39,12 +39,14 @@ been created, and this repository has no remote yet.
 
 ### Page 2, historical comparison
 
-Clarified that Stephan's two excluded open intervals, and the measure
-`1 − 2q²/(p(p+q))`, refer to the parameter `{(p − q)s}` of his depth-one
-criterion. In the position coordinate they are `2(p − q)` intervals, six at
-`5/2`, and criteria of larger depth cover further positions. The distinction
-from the all-positions theorem proved here, and from the asymptotic escape
-count of Corollary 8, is unchanged.
+The comparison with Stephan's follow-up is now stated entirely in the
+coordinate it belongs to. His depth-one criterion covers a subset of the
+parameter space `{(p − q)s} ∈ [0,1)` of measure `1 − 2q²/(p(p+q))`, which is
+his Corollary 3.8; the earlier wording attributed that measure to positions.
+The two excluded open intervals lie in that parameter and become `2(p − q)`
+intervals in the position itself, six at `5/2`, and criteria of larger depth
+cover further values. The distinction from the all-positions theorem proved
+here, and from the asymptotic escape count of Corollary 8, is unchanged.
 
 ### Licensing
 
