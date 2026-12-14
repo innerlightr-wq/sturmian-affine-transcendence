@@ -1,0 +1,7 @@
+Balanced words, lengths 3..14: 1482
+Formal coefficient identities, + and -: 1575 1575 including multiple swaps: 798
+Long exact affine checks, including common fixed point: 392
+Ternary and parity normalizations: 14
+Ordered block-map checks, commuting and noncommuting: 212 7476
+Periodic sign tails, lengths 1..10: 2046
+All finite identities passed. These checks do not prove a limit theorem.

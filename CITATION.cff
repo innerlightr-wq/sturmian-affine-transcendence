@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: If you refer to this work, please cite the manuscript below.
+title: >-
+  Transcendence of Sturmian affine series and the critical width for rational
+  powers — manuscript source and finite checks
+abstract: >-
+  Supporting repository for the manuscript. Contains the LaTeX source, the
+  built PDF, and exact finite computations that illustrate identities used in
+  the proofs.
+type: software
+authors:
+  - family-names: De Jesús
+    given-names: Elias
+keywords:
+  - rational powers modulo one
+  - Flatto-Lagarias-Pollington problem
+  - Sturmian words
+  - Subspace Theorem
+  - transcendence
+  - Diophantine approximation
+preferred-citation:
+  type: manuscript
+  title: >-
+    Transcendence of Sturmian affine series and the critical width for rational
+    powers
+  authors:
+    - family-names: De Jesús
+      given-names: Elias
+  year: 2026
+  month: 12

@@ -1,0 +1,95 @@
+# Transcendence of Sturmian affine series and the critical width for rational powers
+
+**Elias De Jesús** · manuscript dated 14 December 2026
+
+For coprime integers `p > q ≥ 2` and every nonzero real `ξ`, the fractional
+parts of `ξ(p/q)ⁿ` escape every closed arc of length `1/p` infinitely often.
+This answers the all-positions question of Flatto, Lagarias and Pollington. The
+first proof uses a transcendence criterion for two affine maps over a number
+field composed in Sturmian order: at any place where their nonzero multipliers
+contract on average, the limit is transcendental exactly when the maps do not
+commute. The second proof is a finite estimate that tolerates missing
+observations and gives, uniformly in the arc, an escape count through time `T`
+growing faster than `log T`.
+
+This repository holds the manuscript source and the exact finite computations
+that accompany it.
+
+## Run the checks
+
+```
+python3 -B verification/run_all.py
+```
+
+It runs all four scripts and compares each one's output with its reference file,
+exiting non-zero if any script fails, its output differs, or assertions are
+disabled.
+
+## Contents
+
+| Path | What it is |
+| --- | --- |
+| [`paper/main.tex`](paper/main.tex) | complete LaTeX source, self-contained |
+| [`paper/Sturmian-Affine.pdf`](paper/Sturmian-Affine.pdf) | the manuscript, 14 pages |
+| [`verification/`](verification/) | the four check scripts, their reference outputs and [notes](verification/README.md) |
+
+## What the checks cover
+
+| Script | Finite identities tested |
+| --- | --- |
+| [`verify_affine.py`](verification/verify_affine.py) | signed monomial coefficients in a finite form of equation (3), both signs of the swap; exact affine compositions; the commuting case and its common fixed point; the ternary and parity normalizations; both block alphabets |
+| [`verify_flp.py`](verification/verify_flp.py) | balance and shift selection; divisibility; grouped errors; both arc endpoints; arcs crossing zero; missing observations; a finite periodic example at `5/2` |
+| [`verify_additions.py`](verification/verify_additions.py) | the affine conjugacy `H(X) = 4X − 69/17` on every sign string of length 1 to 9; the divisibility behind the repetition comparison; the endpoint term when a final swapped pair is incomplete |
+| [`verify_ternary.py`](verification/verify_ternary.py) | the ternary summands `3^(j−1)/2^⌊j log₂ 3⌋` for `j = 1..4096`: real bounds `1/3 < a_j < 2/3`, successive ratios `3/2` and `3/4`, and 3-adic valuation `j − 1` |
+
+`verify_affine.py` imports two functions from `verify_flp.py`, so keep them in
+the same directory.
+
+**These are finite computations on explicit examples.** They illustrate
+identities used in the proofs. They do not establish any limiting assertion, do
+not stand in for the Subspace Theorem, and do not verify the manuscript. The
+proofs are in the paper.
+
+The ternary check is a repository addition: it is not part of the deposited
+checks archive that accompanied the manuscript.
+
+## Environment
+
+Python 3.10 or newer, standard library only, assertions enabled (do not use
+`-O` or set `PYTHONOPTIMIZE`). No network access is needed. Reference outputs
+were produced with Python 3.12.16 and re-checked with 3.14.7; the arithmetic is
+exact, so the output is interpreter-independent.
+
+## Building the paper
+
+Requires pdfLaTeX with a standard TeX Live installation (`fontenc`, `lmodern`,
+`amsmath`, `amssymb`, `amsthm`, `microtype`, `geometry`, `xcolor`, `fancyhdr`,
+`booktabs`, `hyperref`). There are no figures and the bibliography is embedded,
+so no BibTeX or Biber run is needed.
+
+```
+mkdir -p paper/build
+pdflatex -no-shell-escape -output-directory=paper/build paper/main.tex
+pdflatex -no-shell-escape -output-directory=paper/build paper/main.tex
+pdflatex -no-shell-escape -output-directory=paper/build paper/main.tex
+cp paper/build/main.pdf paper/Sturmian-Affine.pdf
+```
+
+Three passes settle the cross-references. `paper/build/` is disposable and is
+ignored by Git.
+
+## Scope
+
+The manuscript proves what is stated above and nothing more. In particular it
+does **not** resolve Mahler's width-`1/2` problem at `3/2` (the width there lies
+outside the result), it does **not** prove convergence of general Collatz
+orbits, and the escape count of Corollary 8 is asymptotic — it asserts neither a
+positive lower density nor a fixed escape distance.
+
+This work has not been peer reviewed, and nothing here is machine-checked in a
+proof assistant.
+
+## Status
+
+The manuscript is intended for deposit on Zenodo first; this repository is the
+supporting material and carries no DOI yet. See [CHANGELOG.md](CHANGELOG.md).

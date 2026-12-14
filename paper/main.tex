@@ -1,0 +1,440 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,geometry,xcolor,fancyhdr,booktabs,hyperref}
+\geometry{left=1.05in,right=1.05in,top=1in,bottom=1.00in,headheight=15pt,headsep=17pt,footskip=26pt}
+\definecolor{ink}{HTML}{172E43}
+\definecolor{accent}{HTML}{006A64}
+\definecolor{slate}{HTML}{4B6272}
+\hypersetup{pdftitle={Transcendence of Sturmian affine series and the critical width for rational powers},pdfauthor={Elias De Jes\'us},colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{accent}DIOPHANTINE APPROXIMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}STURMIAN AFFINE SERIES}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Elias De Jes\'us}
+\fancyfoot[R]{\sffamily\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}\renewcommand{\footrulewidth}{.25pt}
+\newtheoremstyle{result}{8pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{inputthm}{Subspace Theorem}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\subt}[1]{\par\medskip\noindent{\color{accent}\bfseries\sffamily #1}\par\nobreak\smallskip\noindent}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\TT}{\mathbb T}\newcommand{\E}{\mathcal E}
+\newcommand{\eps}{\varepsilon}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\parskip}{3.2pt}
+\setlength{\parindent}{1.2em}
+\linespread{1.055}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\noindent{\color{ink}\sffamily\bfseries\fontsize{21.5}{25}\selectfont
+Transcendence of Sturmian affine series and\\the critical width for rational powers\par}
+\medskip
+\noindent{\small\sffamily\color{slate}\textbf{Elias De Jes\'us} \quad $\cdot$ \quad 14 December 2026}
+\par\medskip
+\noindent\key{Abstract.}
+For coprime integers $p>q\ge2$ and every nonzero real $\xi$, we prove that the fractional parts of $\xi(p/q)^n$ escape every closed arc of length $1/p$ infinitely often. This answers the all-positions question of Flatto, Lagarias and Pollington. The first proof uses a transcendence criterion for two affine maps over a number field composed in Sturmian order. At any place where their nonzero multipliers contract on average, the limit is transcendental exactly when the maps do not commute. The second proof gives a finite estimate allowing missing observations. Uniformly in the arc, the number of escapes through time $T$ grows faster than $\log T$, even with an exponentially decreasing distance threshold.
+
+\sect{The two main statements}
+A \emph{Sturmian word} $w=w_0w_1\cdots$ is an infinite binary word that is balanced and not eventually periodic. Balance means that two contiguous factors of the same length have sums differing by at most one. Write $K_n=\sum_{i<n}w_i$, and let $\alpha=\lim K_n/n$ be its slope. We recall the existence and irrationality of the slope in Section~\ref{sec:word}.
+
+Let $K$ be a number field and $v$ a place of $K$. For $i=0,1$ take $f_i(X)=b_i X+c_i$ with $b_i\in K^\times$ and $c_i\in K$. Put
+\[
+ T_n=b_0^{n-K_n}b_1^{K_n},\qquad
+ P_n=\sum_{i<n}T_i c_{w_i},\qquad
+ \Delta=(1-b_0)c_1-(1-b_1)c_0.
+\]
+Thus $T_0=1$ and $f_{w_0}\circ\cdots\circ f_{w_{n-1}}(X)=P_n+T_n X$.
+
+\begin{theorem}[Affine dichotomy]\label{thm:main}
+If $|b_0|_v^{1-\alpha}|b_1|_v^\alpha<1$, then $F=\lim_{n\to\infty}P_n$ exists in $K_v$. For $\Delta=0$ it is the common fixed point of the maps in $K$. For $\Delta\ne0$ it is transcendental over $\Q$.
+\end{theorem}
+\begin{theorem}[Critical interval]\label{thm:flp}
+Let $p>q\ge2$ be coprime integers. For every real $\xi\ne0$ and every closed arc $I$ of length $1/p$ in $\TT=\R/\Z$, infinitely many $n$ satisfy
+\[
+                     \xi(p/q)^n\bmod1\notin I .
+\]
+\end{theorem}
+\noindent This includes every half-open interval in the question following Theorem~3.1 of \cite{flp}. Section~\ref{sec:finite} gives a stronger frequency bound. The width $1/2$ in Mahler's problem at $3/2$ lies outside this result.
+
+\newpage
+\section*{The interval question and earlier results}
+\addcontentsline{toc}{section}{The interval question and earlier results}
+\noindent For $0\le s\le 1-1/p$, write $Z_{p/q}(s,s+1/p)$ for the set of positive real multipliers whose entire orbit modulo one stays in $[s,s+1/p)$. Flatto, Lagarias and Pollington \cite[Theorem~3.1, p.~138]{flp} proved that this set is empty for a dense set of $s$, including both extreme positions. They asked immediately afterwards whether the same holds at every position. Bugeaud \cite[Theorem~1]{bug04} proved emptiness for a set of $s$ of full Lebesgue measure. In both statements the variable is the position of the interval.
+
+Dubickas \cite[Theorems~1 and~3]{dub09} treated all closed arcs for $q<p<q^2$ and reduced confinement for general coprime $p>q>1$ to a Sturmian coding. In \cite[\S4]{dub09} he extended the argument to $p<q^{I_S}$ using a repetition constant for which he gave $2\le I_S\le3$. His later result \cite{dub19} covers $p>q^2$ when the real multiplier is algebraic.
+
+\subt{What the repetition argument already implies}
+Combining the coding with Bugeaud and Kim \cite[Theorem~3.4]{bk} gives a useful comparison for arbitrary real multipliers. Write $R=\sqrt{10}-3/2$. If confinement holds from time zero, use the integers $z_i,m_i$ in (6). The bound on the exponent of repetition gives arbitrarily large $n$ with equal length-$n$ factors of $(m_i)$ starting at
+\[
+                   0\le i<j\le (R-1+o(1))n .
+\]
+Indeed the shortest prefix containing two such factors has length at most $(R+o(1))n$ along a subsequence. Subtracting the two recurrences gives
+\[
+       q^n(z_{j+n}-z_{i+n})=p^n(z_j-z_i).
+\]
+Here $j\to\infty$, since a bounded pair recurring for unbounded $n$ would give eventual periodicity. The difference $z_j-z_i$ is eventually nonzero because $|\xi|(p/q)^j$ grows and successive gaps tend to infinity. Hence $q^n\le |z_j-z_i|\ll_\xi(p/q)^j$. Taking logarithms excludes $p<q^{R/(R-1)}$. This deduction combines earlier results. Neither proof below needs a bound on the exponent of repetition.
+
+\subt{Geometry and proof strategy}
+For finite unions of intervals, Kari and Kopra \cite[Corollary~4.11 and Theorem~5.9]{kk} exhibit unions of arbitrarily small total length confining some orbit and unions of length arbitrarily close to one excluding every positive multiplier. Stephan \cite[Theorem~7.17]{cert1} certifies thirty windows of length $1/p$, six positions at each of five bases with $p>q^2$, in a machine-checked Lean development. The follow-up \cite[Theorems~A--C]{cert2} replaces that table by a closed-form criterion on the single parameter $\{(p-q)s\}$, settling a set of positions of measure $1-2q^2/(p(p+q))$ at every base and for every $\xi\ne0$, and extracts explicit first-escape times for $0<L\le\xi\le X$. As that author records, the underlying escape criteria are Theorem~3.4 of \cite{flp} with Lemma~1 of \cite{bug04}. Two open intervals of positions stay outside the criterion, so the all-positions statement is not reached, and those bounds are first-escape times on a bounded range of multipliers rather than the asymptotic count of Corollary~\ref{cor:escape}. Here the target is a single arc. Both proofs use the Subspace Theorem and short shifts of balanced words. Section~\ref{sec:flp} uses a series at a prime dividing $q$. Section~\ref{sec:finite} instead estimates finite integer recurrences directly and does not use Theorem~\ref{thm:main}.
+
+\newpage
+\sect{Short shifts of a balanced word}\label{sec:word}
+The following elementary argument isolates the part of Sturmian combinatorics we need. It will also work for observations separated by missing intervals.
+
+\begin{lemma}[Common slope]\label{lem:slope}
+Let $\mathcal W$ be a nonempty family of nonempty integer words closed under taking nonempty factors. Suppose sums of any two members of equal length differ by at most one. If $A$ and $B$ are sums of members of lengths $d$ and $e$, then
+\[
+                              |eA-dB|<d+e.                         \tag{1}
+\]
+For finite $\mathcal W$ there is an irrational $\sigma$ with $|A-d\sigma|<1$ for all members.
+\end{lemma}
+\begin{proof}
+Use induction on $d+e$. Equal lengths follow from the hypothesis. If $d>e$, remove the first $e$ letters of the first word, of sum $A_1$. Then
+\[
+ |eA-dB|\le e|A_1-B|+|e(A-A_1)-(d-e)B|<e+d .
+\]
+The other case is symmetric. Therefore every lower endpoint $(A-1)/d$ lies below every upper endpoint $(B+1)/e$. For a finite family choose $\sigma$ strictly between the extrema.
+\end{proof}
+
+For all finite factors of an infinite balanced binary word, the corresponding closed intervals have a common point $\alpha$ by compactness. Since $|K_n-n\alpha|\le1$, this point is the slope. If $\alpha=a/d$ were rational, length-$d$ sums minus $a$ could have only one nonzero sign. Each sequence $K_{r+jd}-(r+jd)\alpha$ would be bounded and monotone with integer increments, hence eventually constant. Consecutive length-$d$ sums would eventually agree, giving eventual period $d$. For a Sturmian word $\alpha$ is therefore irrational, $0<\alpha<1$, and every positive-length factor sum satisfies the strict inequality.
+
+\begin{lemma}[Separated exceptions]\label{lem:gaps}
+For a Sturmian word there are integers $b\to\infty$, nearest integers $a$ to $b\alpha$ and signs $\epsilon\in\{-1,1\}$ such that
+\[
+       E_i=K_{i+b}-K_i-a\in\{0,\epsilon\},\qquad i\ge0.
+\]
+The exceptional starts $j_1<j_2<\cdots$ with $E_{j_k}\ne0$ are infinite in number and have successive gaps greater than $b$. After passing to a subsequence and deleting at most one fixed prefix, $j_1\to\infty$.
+\end{lemma}
+\begin{proof}
+Take strict record minima $\eta=\|b\alpha\|$ of the distance to the nearest integer. There are infinitely many by the pigeonhole principle. Set $\epsilon=\operatorname{sgn}(b\alpha-a)$. The strict factor inequality gives the two possible errors. With $U_i=K_i-i\alpha$, every finite set of $U_i$ has range less than one. At an exception, $U_{i+b}-U_i=\epsilon(1-\eta)$. Thus two exceptional starts $i,j$ have $|U_i-U_j|<\eta$. With $d=|j-i|$, if $0<d\le b$ then $|U_j-U_i|\ge\norm{d\alpha}\ge\eta$ by the record property, a contradiction. Finitely many exceptions would imply eventual period $b$ by subtraction. Finally, if $j_1$ is bounded along a subsequence, fix its value and delete the prefix through it. The next exception then recedes to infinity.
+\end{proof}
+
+\newpage
+\sect{The translation difference of an adjacent swap}\label{sec:swap}
+Set $\omega=|b_0|_v^{1-\alpha}|b_1|_v^\alpha<1$. On every factor of length $d$, the number of ones differs from $d\alpha$ by less than one. Consequently
+\[
+ C^{-1}\omega^d\le |T_{n+d}/T_n|_v\le C\omega^d
+ \quad(n,d\ge0),\qquad
+ C=\max(|b_1/b_0|_v,|b_0/b_1|_v).                               \tag{2}
+\]
+This proves convergence and independence of the terminal input in the composition formula. It permits one of the two multipliers to expand at $v$.
+
+The two orders $01$ and $10$ have the same linear part. Their translation terms satisfy
+\[
+   f_1\circ f_0(X)-f_0\circ f_1(X)
+       =c_1+b_1c_0-c_0-b_0c_1=\Delta .
+\]
+If $\Delta=0$, choose any $i$ with $b_i\ne1$, which exists by contraction. Then $x_*=c_i/(1-b_i)$ is fixed by both maps, even if the other is the identity. Hence $P_n=(1-T_n)x_*$ and $F=x_*$. This proves the algebraic branch of Theorem~\ref{thm:main}.
+
+\subt{Exact identity when the maps do not commute}
+Take the shifts of Lemma~\ref{lem:gaps}. Deleting $d$ initial symbols replaces the limit by $(F-P_d)/T_d$ and preserves algebraicity in both directions. Reindex after this one fixed deletion. Discard finitely many shifts so that $j_1>1$ and $b>1$. Put
+\[
+                   Q=T_b=b_0^{b-a}b_1^a ,
+\]
+where $K_b=a$ since $E_0=0$. We have $w_{i+b}-w_i=E_{i+1}-E_i$. Thus each exception $j$ gives one adjacent swap at $j-1,j$, and there are no other differences. When $\epsilon=1$, the original pair $01$ becomes $10$ in the shifted word. When $\epsilon=-1$, the change is reversed.
+
+\begin{proposition}[Swap identity]\label{prop:swap}
+For every retained shift,
+\[
+             (1-Q)F-P_b=\epsilon\Delta Q\sum_{k\ge1}T_{j_k-1}.     \tag{3}
+\]
+\end{proposition}
+\begin{proof}
+The shifted tail has value $(F-P_b)/Q$. Each swapped pair has unchanged multiplier, so all subsequent complete pairs start with the same product of earlier multipliers as in the original word. Every position outside the pairs also has the original weight. The difference contributed by the pair starting at $j-1$ is exactly $\epsilon\Delta T_{j-1}$. Sum over the disjoint pairs and multiply by $Q$. Convergence follows from (2).
+\end{proof}
+\noindent In particular the right side is supported on a single index per swap. The factor $\Delta$ accounts for all cancellation internal to a pair.
+
+\newpage
+\sect{Transcendence by the Subspace Theorem}\label{sec:subspace}
+Use absolute values normalized for the product formula. At $u$ above the rational place $r$ the absolute value restricts on $\Q$ to $|\cdot|_r^{[K_u:\Q_r]/[K:\Q]}$. Put $H(\mathbf x)=\prod_u\max(1,|x_1|_u,\ldots,|x_m|_u)$. An $S$-integer has absolute value at most one outside $S$, and an $S$-unit has value one there.
+
+\begin{inputthm}[Schlickewei, in the form of {\cite[\S2, (2.2)]{evertse}}]
+Let $S$ be a finite set of places containing the infinite places. At each $u\in S$ take $m\ge2$ fixed independent linear forms $L_{i,u}$ in $m$ variables, with coefficients in $K_u$ algebraic over $K$. For every $\delta>0$ the $S$-integer vectors satisfying
+\[
+               \prod_{u\in S}\prod_{i=1}^m |L_{i,u}(\mathbf x)|_u
+                                      \le H(\mathbf x)^{-\delta}
+\]
+lie in a finite union of proper $K$-linear subspaces.
+\end{inputthm}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, continued]
+Assume $\Delta\ne0$ and $F$ algebraic. Take $S$ to contain $v$, all infinite places and every prime at which any nonzero $b_i,c_i$ is not a unit. Thus all $T_n$ are $S$-units and $P_n$ are $S$-integers. Write $B=\prod_u\max(1,|b_0|_u,|b_1|_u)$ and $C_0=\prod_u\max(1,|c_0|_u,|c_1|_u)$. Termwise estimation gives
+\[
+         \prod_{u\in S\setminus\{v\}} |P_b|_u
+                       \le H(P_b)\le b C_0 B^{b-1}.              \tag{4}
+\]
+The infinite-place exponents sum to one. At finite places use the ultrametric inequality.
+
+Choose a positive integer $M$ with $B\omega^{M+1}<1$. Retain the $h$ exceptional starts $j_k\le Mb$. Since their gaps exceed $b$, $h\le M+1$. Pass to a subsequence fixing $h$ and $\epsilon$. Use the vector
+\[
+       \mathbf x_b=(1,Q,QT_{j_1-1},\ldots,QT_{j_h-1},P_b).
+\]
+All but the last coordinate are $S$-units. The log height is $O_M(b)$, since each of those products has at most $(M+1)b$ multiplier factors. Use coordinate forms at all places except that at $v$ the last form is replaced by
+\[
+             R_b=(1-Q)F-P_b-\epsilon\Delta Q\sum_{k=1}^h T_{j_k-1}.
+\]
+Here $F$ multiplies the first coordinate and $-F$ the second. The last coefficient is $-1$, so the forms are independent. They are fixed on the chosen subsequence.
+
+\newpage
+\noindent By (2) and (3),
+\[
+  R_b=\epsilon\Delta Q\sum_{k>h}T_{j_k-1},\qquad
+  |R_b|_v\ll\omega^{(M+1)b}.                                    \tag{5}
+\]
+Indeed $j_{h+1}\ge Mb+1$. The product of the forms is at most a constant times $b C_0 B^{b-1}\omega^{(M+1)b}$ by (4). This decays exponentially. The height bound therefore gives the Subspace Theorem inequality for a fixed $\delta>0$ and all large retained $b$. One fixed nonzero linear relation holds on infinitely many vectors.
+
+At $v$ make the fixed invertible change of coordinates replacing $P_b$ by $R_b$. The relation becomes a nonzero linear relation over $K_v$ among
+\[
+                    1,\ Q,\ QT_{j_1-1},\ \ldots,\ QT_{j_h-1},\ R_b.
+\]
+Each coordinate is eventually nonzero and the ratio of each to the preceding one tends to zero. For the final coordinate use
+\[
+     R_b=\epsilon\Delta Q T_{j_{h+1}-1}(1+o_v(1)).
+\]
+Indeed the ratios of the later terms to the first omitted one are bounded in absolute value by $C\omega^{k b}$ for the $k$th later term. Their sum tends to zero. The comparison also holds when $h=0$, since $j_1\to\infty$. Dividing the relation by its first coordinate with nonzero coefficient and taking the limit forces that coefficient to vanish. This contradiction finishes the proof.
+\end{proof}
+
+\sect{Sturmian power series and Hecke--Mahler values}\label{sec:series}
+\begin{corollary}\label{cor:power}
+For any nonzero algebraic $z$ with $|z|_v<1$, and any Sturmian $w$, the sum $\sum_{n\ge0} w_n z^n$ in $K_v$ is transcendental. Here $K$ may be any number field containing $z$.
+\end{corollary}
+\begin{proof}
+Set $b_0=b_1=z$ and $(c_0,c_1)=(0,1)$. Then $\Delta=1-z\ne0$.
+\end{proof}
+More generally, for nonzero algebraic $x,y$ with $|x|_v|y|_v^\alpha<1$ the sum
+\[
+                \Xi_w(x,y)=\sum_{n\ge0} w_n x^{n+1}y^{K_{n+1}}
+\]
+is transcendental if $x\ne1$. Take $(b_0,b_1)=(x,xy)$ and $(c_0,c_1)=(0,xy)$, giving $\Delta=(1-x)xy$. At $x=1$ the value is $y/(1-y)$. When $|x|_v<1$, summing first differences yields
+\[
+           \Xi_w(x,y)=(1-x)\sum_{n\ge1}x^n\sum_{j=1}^{K_n} y^j.
+\]
+The series converges by both strict inequalities, including at $y=1$. This gives the finite-place version of the usual Sturmian Hecke--Mahler specialization.
+
+\newpage
+\sect{The Flatto--Lagarias--Pollington question}\label{sec:flp}
+Let $\rho=p/q$ and $\lambda=q/p$. A hypothetical confined orbit produces an integer recurrence. At any prime dividing $q$, this forces the associated Sturmian series to have a rational value, contradicting Corollary~\ref{cor:power}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:flp}]
+Suppose all but finitely many points lie in a fixed closed arc of length $1/p$. Replace $\xi$ by $\xi\rho^a$ for a suitable $a$ to get confinement from index zero. Lift the arc as $[s,s+1/p]$ with $0\le s<1$, including when it crosses zero on the circle. Define
+\[
+ z_i=\floor{\xi\rho^i-s},\quad r_i=p(\xi\rho^i-s-z_i),\quad
+ m_i=qz_{i+1}-pz_i=(p-q)s+r_i-\lambda r_{i+1}.                  \tag{6}
+\]
+Then $0\le r_i\le1$. Dubickas \cite[Theorem~3]{dub09} proves, for all coprime $p>q>1$, that $m_i=k+w_i$ with $k$ integral and $w$ Sturmian. The reduction is also proved below.
+
+Take any prime $\ell\mid q$. The integer recurrence telescopes in $\Q_\ell$ to give
+\[
+   \sum_{i=0}^{n-1}m_i\lambda^i=p(\lambda^n z_n-z_0),\qquad
+   \sum_{i\ge0} w_i\lambda^i=-p z_0-\frac{k}{1-\lambda}\in\Q .
+\]
+We used $|\lambda|_\ell<1$ and $|z_n|_\ell\le1$. Corollary~\ref{cor:power} makes the same sum transcendental. This proves the claim.
+\end{proof}
+
+\subt{Balance with both endpoints included}
+A direct argument will be useful for finite observations. Compare two factors of the $m_i$ of length $h$ starting at $i,j$. For $0\le u\le h$ let $D_u$ be the difference of their last $u$ letter sums, put $V_u=r_{i+h-u}-r_{j+h-u}$ and set $R_u=V_u-D_u$. Equation (6) gives
+\[
+              R_1=\lambda V_0,\qquad
+              R_{u+1}=\lambda R_u-(1-\lambda)D_u.               \tag{7}
+\]
+Since $|V_u|\le1$, we have $|R_1|<1$. If $|R_u|<1$, then $|D_u|<2$, so $|D_u|\le1$ by integrality. Equation (7) propagates the strict inequality. Thus the word is balanced and uses at most two consecutive integers. If it were eventually periodic of period $b$, then the integers $d_i=z_{i+b}-z_i$ would satisfy $q d_{i+1}=p d_i$ on a tail. This forces $q^j\mid d_i$ for all $j$ there, contradicting $|d_i|\to\infty$. Subtracting the smaller letter gives a Sturmian word.
+
+\newpage
+\sect{A uniform estimate with missing observations}\label{sec:finite}
+There is a second proof of Theorem~\ref{thm:flp} that allows the arc to be chosen after observing the finite sequence. It applies the finite word lemma and the Subspace Theorem directly. Logarithms in the remainder are natural.
+
+\begin{theorem}[Finite estimate]\label{thm:finite}
+Fix $c,\kappa>0$ and an integer $J\ge0$. Let $|X|\ge c$. Delete from $\{0,\ldots,N\}$ a union of at most $J$ intervals of indices, containing $D$ indices in total. Suppose the remaining $X\rho^i$ modulo one lie in a single closed arc of length at most $1/p+e^{-\kappa N}$. Then, uniformly,
+\[
+                        \log |X|+D\log p\ge N\log q-o(N).       \tag{8}
+\]
+The parameters $p,q,c,\kappa,J$ are fixed. For $D=0$ the leading constant is sharp since $X=q^N$ makes all the observations integral.
+\end{theorem}
+
+\begin{proof}
+Suppose (8) fails by a fixed margin $\nu N>0$ along a sequence tending to infinity. Choose $\delta>0$ such that
+\[
+       2\delta<1,\qquad 2\delta\log\rho<\kappa,\qquad
+                               (J+2)\delta\log p<\nu/2.
+\]
+Let $H=\floor{\delta N}$. Use (6) on all indices, with $X$ for $\xi$ and the current left endpoint $s$. The $r_i$ lie in $[0,p)$, so all $m_i$ are uniformly bounded. At retained indices, called good, $0\le r_i\le1+\tau$, where $\tau=p e^{-\kappa N}$.
+
+\subt{Step 1. Find one shift for all retained runs}
+Allow a factor $m_i\cdots m_{i+h-1}$ when $i,\ldots,i+h$ are all good and $1\le h\le2H$. For any two such factors of length $h$, (7) gives, for $1\le u\le h$,
+\[
+       |R_u|\le1-\lambda^{u-1}\big(1-\lambda(1+\tau)\big),
+                       \qquad |D_u|\le1 .
+\]
+Indeed $\tau<\lambda^{2H-1}(1-\lambda(1+\tau))$ for large $N$. Thus the first bound gives $|D_u|<2$, hence the second. The recurrence proves the first bound inductively, starting with $|R_1|\le\lambda(1+\tau)$.
+
+Apply Lemma~\ref{lem:slope} to all allowed factors at once. Choose $1\le b\le H$ minimizing $\eta=\|b\sigma\|$, and let $a$ be the nearest integer to $b\sigma$. If there are no allowed factors, take $b=1,a=0$. In any good run two length-$b$ factors with sums different from $a$ cannot start within $H$ of each other. Their enclosing factor would have length at most $2H$, hence is itself allowed, so the four-error argument of Lemma~\ref{lem:gaps} applies to its prefix sums with slope $\sigma$; here $\|d\sigma\|\ge\eta$ for every $0<d\le H$ by the choice of $b$. There are at most $J+1$ runs, so there are $O_{\delta,J}(1)$ exceptions in total.
+
+\newpage
+\subt{Step 2. Group the errors and bound their local products}
+Put $t=H$, $M=N-t-b$ and set
+\[
+ d_i=z_{t+i+b}-z_{t+i}\quad(0\le i\le M),\qquad
+ e_i=m_{t+i+b}-m_{t+i}\quad(0\le i<M).
+\]
+If the indices from $t+i$ through $t+i+b+1$ are all good, subtracting consecutive length-$b$ sums gives $e_i=0$ unless at least one sum differs from $a$. Each exceptional sum accounts for at most two positions. A deleted interval of length $l$ affects at most $l+b+1$ positions. The support of $e$ is therefore covered by $O_{\delta,J}(1)$ disjoint intervals $I_j$ of total length
+\[
+                         G\le D+J(b+1)+O_{\delta,J}(1).          \tag{9}
+\]
+Since $q d_{i+1}=p d_i+e_i$, we have
+\[
+         Y+\sum_j B_j=p\lambda^M d_M,\quad
+             Y=p d_0,\qquad B_j=\sum_{i\in I_j}e_i\lambda^i .    \tag{10}
+\]
+Here $|Y|\to\infty$ and $|Y|\ll |X|\rho^{t+b}$, by $d_0=X\rho^t(\rho^b-1)+O(1)$. Every $B_j$ is bounded in ordinary absolute value. Let $S$ consist of infinity and the primes dividing $pq$. The $B_j$ are $S$-integers. For $I_j=[u,u+g)$,
+\[
+                             \prod_{v\in S}|B_j|_v\le C p^g .   \tag{11}
+\]
+Factor out the $S$-unit $\lambda^u$. What remains is bounded at infinity and has denominator dividing $p^{g-1}$.
+
+\subt{Step 3. Apply the Subspace Theorem once}
+Pass to a subsequence fixing the number of intervals. Among infinite subsequences of the rows $(Y,B_1,\ldots,B_l)$ choose one whose rational span has minimum dimension. A rational linear relation holding on infinitely many remaining rows holds throughout, since otherwise the span would drop.
+
+Choose a basis of the coordinate sequences $B_j$ from among them. Append $Y$, independent since $|Y|\to\infty$ while the other sequences are bounded. In this basis the total on the left of (10) is a fixed rational linear form whose coefficient at $Y$ is one. Use coordinate forms except at primes dividing $q$, where that form replaces the one for $Y$. Its product there is at most $q^{-M}$ by (10). At the remaining places the factors for $Y$ contribute at most $|Y|$.
+
+By (9)--(11) the logarithm of the product of all the forms is at most
+\[
+ \begin{aligned}
+      &\log|X|+(t+b)\log\rho+G\log p-M\log q+O_{\delta,J}(1)\\
+      &\quad\le\log|X|+D\log p-N\log q+(t+b+Jb)\log p+O_{\delta,J}(1)\\
+      &\quad\le-\nu N/2+O_{\delta,J}(1).
+ \end{aligned}
+\]
+
+\newpage
+\noindent The log height is $O_{\delta,J}(N)$ since $|X|\le q^N$ under the hypothesized failure and all block denominators divide $p^M$. In dimension at least two the Subspace Theorem gives a fixed relation on infinitely many rows, impossible by minimality of the span and independence of the chosen coordinates. In dimension one all blocks vanish as sequences, and the product formula for the nonzero integer $Y$ gives the contradiction directly.
+\end{proof}
+
+\begin{corollary}[Escape count]\label{cor:escape}
+For every fixed $\xi\in\R\setminus\{0\}$ and $\mu>0$, with $\dist_{\TT}$ denoting circular distance,
+\[
+ \lim_{T\to\infty}\ \inf_{\substack{I\ \mathrm{closed\ arc}\\ |I|=1/p}}
+ \frac{\#\{1\le n\le T:\dist_{\TT}(\xi\rho^n,I)>e^{-\mu n}\}}{\log T}
+ =+\infty .
+\]
+\end{corollary}
+\begin{proof}
+Fix $R>\log p/\log q$ and $J\ge1$. On $a\le n<\floor{Ra}$ put $X=\xi\rho^a$ and $N=\floor{Ra}-a-1$. If at most $J$ points have distance greater than $e^{-\mu n}$ from one arc, delete them and enlarge the arc by $e^{-\mu a}$ on each side. Its excess is at most $e^{-\kappa N}$ for large $a$ if $0<\kappa<\mu/(R-1)$. Theorem~\ref{thm:finite} would then imply $a\log\rho\ge(R-1)a\log q-o(a)$, contrary to $R\log q>\log p$.
+
+Thus every sufficiently late such interval has more than $J$ escapes uniformly in the arc. Iterate $a\mapsto\floor{Ra}$ from a sufficiently large integer. At least $(\log T)/\log R-O_J(1)$ complete intervals occur through $T$. Letting $J$ be arbitrarily large proves the claim.
+\end{proof}
+This strengthens the infinite-escape conclusion. It leaves open whether these escapes have positive lower density or whether the limsup and liminf differ by strictly more than $1/p$.
+
+\subt{A fixed interval admitting arbitrarily long finite examples}
+For any infinite balanced binary word $w$, take $y_i=p^{-1}\sum_{j\ge0}w_{i+j}\lambda^j$ in $\R$. The differences of corresponding prefix sums of any two tails are bounded by one. Summation by parts gives $|y_i-y_k|\le p^{-1}(1-\lambda)\sum_{h\ge1}\lambda^{h-1}=1/p$. Choose the least positive integer $Z_N$ satisfying
+\[
+              p^N Z_N+\sum_{i<N}p^{N-1-i}q^i w_i\equiv0\pmod{q^N}.
+\]
+Reduction modulo $q^j$ for $j\le N$ shows that $qz_{i+1}=pz_i+w_i$ from $z_0=Z_N$ gives integers through $N$. Since $p y_i=w_i+q y_{i+1}$, the points $(Z_N+y_0)\rho^i$ lie in the same arc modulo one through $N$. Equation (8) and $1\le Z_N\le q^N$ give $\log Z_N=N\log q-o(N)$ uniformly. The required integer lift grows even when the interval is fixed.
+
+\newpage
+\sect{Specializations and relation to earlier work}\label{sec:history}
+\subt{Complex series}
+For complex algebraic arguments, Theorem~\ref{thm:main} recovers a case of Bugeaud and Laurent \cite[Theorem~1.1]{bl}. To make the comparison precise, put $S_i=\sum_{n:w_n=i}T_n$. Telescoping the products gives
+\[
+ (1-b_0)S_0+(1-b_1)S_1=1,\qquad (1-b_0)F=c_0+\Delta S_1 .
+\]
+If $b_0\ne1$, then $b_1 S_1=\Xi_w(b_0,b_1/b_0)$ in the notation of Section~\ref{sec:series}. If $b_0=1$, exchange the two letters and the two maps. Thus the complex assertion follows from their result for mechanical words in both boundary conventions. The proof here treats the specified finite place directly, even if the series has no convergent complex interpretation.
+
+\subt{Fixed weights at a finite place}
+The interchanges are related to the shifts in Luca, Ouaknine and Worrell \cite[\S3]{low}. Nguyen \cite[Theorem~A and Proposition~2.12]{nguyen} gives a dichotomy for the fixed-weight series of Corollary~\ref{cor:power}. Its value lies in $K$ or is transcendental. The first alternative includes the rational value forced in Section~\ref{sec:flp}. To exclude it at a finite place one can use additional information from the proof in his Remark~3.8.
+
+In detail, take $\beta=z^{-1}$ and compare starts $r=b$, $s=2b$ from Lemma~\ref{lem:gaps} over a length that is an arbitrarily large fixed multiple of $b$. There are a bounded number of mismatches by the separated swaps. This supplies the data of \cite[Definition~1.2]{nguyen} with arbitrarily large repetition parameter. The adjustment in the proof of \cite[Lemma~2.5]{nguyen} increases both starts equally when needed, so $r\to\infty$. For an algebraic sum, the first case of \cite[Remark~3.8, (3.6)]{nguyen} then gives equality of the two tails $\sum_{j\ge1} w_{r+j}z^j$ and $\sum_{j\ge1} w_{s+j}z^j$ for some such starts. At a finite place with $|z|_v<1$, the first differing digit would dominate the rest, so equality forces eventual periodicity. Our proof does not require this remark. In the unequal-multiplier case (3) uses products depending on the word itself.
+
+\subt{Collatz specializations}
+For the shortcut $3x+1$ map take $f_0(X)=2X$ and $f_1(X)=(2X-1)/3$ over $\Q_2$. The limit is the inverse parity value
+\[
+                 \Phi(w)=-\sum_{n:w_n=1}\frac{2^n}{3^{K_{n+1}}}.
+\]
+Here $\Delta=1/3$. Theorem~\ref{thm:main} recovers Allikvere's all-Sturmian theorem \cite[Theorem~5.4]{allikvere}, also discussed in \cite{dj}. For a related use of adjacent swaps in finite itineraries, see \cite{las}.
+
+Bondurant-David \cite[Theorems~1.1 and~1.2]{bd} answered the long-arc question of De Jes\'us \cite{drift}. For a coding $v$ of any irrational rotation by a single arc of length in $(0,1)$, with any intercept, he proved that $\Phi(v)$ is irrational and that the Diophantine exponent of $v$ is at least $(1+\sqrt5)/2$. His Corollary~1.5 derives transcendence assuming Allikvere's Theorem~5.3. In his result the arc defines the coding. In Theorem~\ref{thm:flp} it is a target interval for rational powers. These applications do not settle convergence for arbitrary positive integer orbits.
+
+\newpage
+\sect{Two fixed blocks in Sturmian order}\label{sec:block}
+Let $U,V$ be nonempty finite words on a two-letter alphabet. Replace each 0 in any Sturmian word by $U$ and each 1 by $V$. The new word need not be balanced. For instance, the choice $U=00$, $V=11$ introduces both $00$ and $11$. A finite prefix before this construction is allowed.
+
+\begin{corollary}\label{cor:blocks}
+If $UV\ne VU$, the resulting word has a transcendental inverse value in $\Q_2$ for either of the following systems.
+\begin{enumerate}
+\item The shortcut Collatz parity maps of Section~\ref{sec:history}.
+\item The sign maps $g_\eps(X)=(64X-\eps)/81$, $\eps\in\{-1,1\}$, for the recurrence $64z_{i+1}=81z_i+\eps_i$.
+\end{enumerate}
+For $UV=VU$ the substituted tail is periodic. In either case an integer orbit of the second system cannot have such a tail. A divergent integer orbit of the first system cannot have one either.
+\end{corollary}
+\begin{proof}
+Compose the respective inverse maps along $U$ and $V$. Both compositions contract at 2. Distinct finite words of equal length give distinct constant terms. In the parity system a first difference at position $j$ contributes a term of 2-adic valuation $j$, while later terms have strictly higher valuation. In the sign system the first difference contributes valuation $6j+1$, and every later difference has larger valuation. Apply this to $UV$ and $VU$. If they differ, the two maps do not commute, so Theorem~\ref{thm:main} gives transcendence. A finite prefix acts by an invertible rational affine map. Any actual integer trajectory equals its inverse value at the start, since the terminal integer has 2-adic absolute value at most one and its multiplier tends to zero.
+
+If the words commute, they are powers of one word. Indeed, cancel the shorter prefix from the longer word in $UV=VU$ and induct on the total length, stopping at equal lengths. In the parity system equal infinite itineraries give equal starting values, so the periodic tail forces a repeating state. For a sign period $\eps_0,\ldots,\eps_{d-1}$ the starting value of the tail is
+\[
+    -\frac{\sum_{i=0}^{d-1}64^i81^{d-1-i}\eps_i}{81^d-64^d}.
+\]
+The numerator is odd and the ordinary absolute value of the quotient is at most $1/17$. No such value is an integer.
+\end{proof}
+
+\newpage
+\subt{An alternative deduction of the block applications}
+Both noncommuting cases of Corollary~\ref{cor:blocks} can also be obtained from Allikvere \cite[Corollary~5.5]{allikvere}. That criterion gives transcendence of the inverse parity value for a word that is not eventually periodic and begins with arbitrarily long squares. Every Sturmian word begins with such squares \cite[Theorem~1]{squares}. Substitution by nonempty blocks preserves this property.
+
+Here is a justification of aperiodicity. If $UV\ne VU$, eventual periodicity of the concatenation would imply eventual periodicity of the sequence choosing the blocks. Induct on $|U|+|V|$. When neither word is a prefix of the other, decoding from a boundary is unique. Two boundaries in the periodic tail with the same residue modulo the period give identical decoded tails. Otherwise, after exchanging labels if necessary, write $V=UD$ with $D$ nonempty. Then $UD\ne DU$. First encode the labels by $0\mapsto0$, $1\mapsto01$, then substitute $U,D$. By induction a periodic tail in the output forces a periodic tail in the intermediate word. Its zeros delimit the codewords, so their successive gaps recover the labels and give eventual periodicity there as well. This proves the assertion and handles parity blocks.
+
+For the sign maps put $H(X)=4X-69/17$. With $f_U$ denoting composition of inverse parity maps in word order, one has
+\[
+ f_{111100}(X)=\frac{64X-65}{81},\qquad
+ f_{111010}(X)=\frac{64X-73}{81}.
+\]
+Consequently $H\circ g_{-1}=f_{111100}\circ H$ and $H\circ g_{+1}=f_{111010}\circ H$. This equal-length substitution is injective and preserves noncommutation of words. The inverse parity value of the encoded tail is $H$ of the sign value, by contraction. The criterion thus applies here too. In both cases take the substituted tail first and then restore any finite prefix by its rational affine map.
+
+\subt{A ternary specialization}
+The ternary series considered in \cite{ternary} also fits the affine theorem. Take $\alpha=\log_2 3-1$, $K_n=\floor{n\alpha}$, $(b_0,b_1)=(3/2,3/4)$ and $c_0=c_1=1$. The word $w_n=K_{n+1}-K_n$ is balanced by subtraction of floors and is aperiodic by its irrational density. In $\Q_3$ the contraction factor is $1/3$, and $\Delta=-3/4$. Hence
+\[
+           \sum_{j\ge1}\frac{3^{j-1}}{2^{\floor{j\log_2 3}}}
+                  =\frac{F-1}{3}
+\]
+is transcendental. The identity and transcendence assertion hold in $\Q_3$. In the real absolute value each summand is at least $1/3$, so the series diverges. This recovers only the transcendence conclusion of that example. No irrationality exponent is deduced here.
+
+\subt{Reproducibility and AI assistance}
+The accompanying Python scripts check finite identities. The limiting arguments are given in the proofs. ChatGPT assisted with mathematical development, writing, computation and revision. Claude carried out independent adversarial reviews of an earlier draft and of this version, checked the cited sources against the primary texts, and made the final editorial corrections. These checks do not constitute peer review or formal verification.
+
+\newpage
+
+\begingroup
+\normalsize
+\begin{thebibliography}{19}
+\setlength{\itemsep}{1pt}
+\bibitem{allikvere} J. Allikvere, \href{https://doi.org/10.5281/zenodo.21543841}{\emph{Periodic shadows, drift pressure, and transcendence of the $3x+1$ conjugacy map}}, 2026, Theorems~5.3 and~5.4 and Corollary~5.5.
+\bibitem{bd} J. Bondurant-David, \emph{Irrationality of the $3x+1$ conjugacy map on codings of irrational rotations}, Zenodo, 23 October 2026. \href{https://doi.org/10.5281/zenodo.23604489}{doi:10.5281/zenodo.23604489}.
+\bibitem{bug04} Y. Bugeaud, \href{https://doi.org/10.4064/aa114-4-1}{\emph{Linear mod one transformations and the distribution of fractional parts $\{\xi(p/q)^n\}$}}, Acta Arith. 114 (2004), 301--311.
+\bibitem{bk} Y. Bugeaud and D.~H. Kim, \href{https://arxiv.org/abs/1510.00279}{\emph{A new complexity function, repetitions in Sturmian words, and irrationality exponents of Sturmian numbers}}, Trans. Amer. Math. Soc. 371 (2019), 3281--3308.
+\bibitem{bl} Y. Bugeaud and M. Laurent, \href{https://doi.org/10.4064/aa220323-18-1}{\emph{Transcendence and continued fraction expansion of values of Hecke--Mahler series}}, Acta Arith. 209 (2023), 59--90. \href{https://irma.math.unistra.fr/~bugeaud/travaux/BuMLAA.pdf}{Author's text}, Theorem~1.1.
+\bibitem{drift} E. De Jes\'us, \href{https://doi.org/10.5281/zenodo.23108509}{\emph{A drift-sensitive complexity bound for rational points of the $3x+1$ conjugacy map}}, Zenodo, 2026.
+\bibitem{dj} E. De Jes\'us, \href{https://doi.org/10.5281/zenodo.24696048}{\emph{Irrationality exponents and transcendence of the $3x+1$ conjugacy map on Sturmian words}}, v3, 2026, especially \S1.10.
+\bibitem{dub09} A. Dubickas, \href{https://www.impan.pl/shop/publication/transaction/download/product/82938}{\emph{Powers of a rational number modulo 1 cannot lie in a small interval}}, Acta Arith. 137 (2009), 233--239.
+\bibitem{squares} A. Dubickas, \href{https://doi.org/10.1051/ita/2009005}{\emph{Squares and cubes in Sturmian sequences}}, RAIRO Theor. Inform. Appl. 43 (2009), 615--624.
+\bibitem{dub19} A. Dubickas, \href{https://doi.org/10.1016/j.disc.2019.03.018}{\emph{Fractional parts of powers of large rational numbers}}, Discrete Math. 342 (2019), 1949--1955.
+\bibitem{evertse} J.-H. Evertse, \href{https://arxiv.org/abs/1008.2268}{\emph{On the Quantitative Subspace Theorem}}, \S2, equation (2.2).
+\bibitem{flp} L. Flatto, J. C. Lagarias and A. D. Pollington, \href{https://doi.org/10.4064/aa-70-2-125-147}{\emph{On the range of fractional parts $\{\xi(p/q)^n\}$}}, Acta Arith. 70 (1995), 125--147, p.~138.
+\bibitem{kk} J. Kari and J. Kopra, \href{https://doi.org/10.1051/ita/2017014}{\emph{Cellular automata and powers of $p/q$}}, RAIRO Theor. Inform. Appl. 51 (2017), 191--204.
+\bibitem{las} lean\_assurance\_lab, \href{https://rstation.ai/problems/collatz/papers/326}{\emph{Sharp source bounds for perturbed mechanical Collatz itineraries}}, rStation Collatz paper 326, 2026, \S\S2--3.
+\bibitem{low} F. Luca, J. Ouaknine and J. Worrell, \href{https://arxiv.org/abs/2308.13657}{\emph{Transcendence of Sturmian numbers over an algebraic base}}, arXiv:2308.13657, 2023.
+\bibitem{nguyen} Q.-K. Nguyen, \href{https://arxiv.org/abs/2605.30606v2}{\emph{Transcendence and measures via the refined Diophantine exponent}}, preprint, arXiv:2605.30606v2, 2026.
+\bibitem{cert1} R. Stephan, \emph{Confinement certificates for powers of rational numbers modulo one}, preprint, 2026, Theorem~7.17. \href{https://doi.org/10.13140/RG.2.2.36190.19520}{doi:10.13140/RG.2.2.36190.19520}.
+\bibitem{cert2} R. Stephan, \emph{Confinement schemas and the reach of block certificates for powers of rational numbers modulo one}, preprint, September 2026, Theorems~A--C. \href{https://doi.org/10.13140/RG.2.2.25176.05127}{doi:10.13140/RG.2.2.25176.05127}.
+\bibitem{ternary} stgoa, \href{https://github.com/stgoa/collatz/pull/311}{\emph{Determine rational approximation to the critical ternary Collatz record address}}, GitHub pull request 311, opened 13 December and \href{https://github.com/stgoa/collatz/commit/b3741fd000e333fcd179617573693c3e8f905658}{merged 14 December 2026} (UTC).
+\end{thebibliography}
+\endgroup
+\end{document}

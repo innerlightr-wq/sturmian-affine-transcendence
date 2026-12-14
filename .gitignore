@@ -1,0 +1,18 @@
+# LaTeX build products
+paper/build/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Editors and OS
+*.swp
+*~
+.DS_Store

@@ -1,0 +1,26 @@
+# Reproducing the finite checks
+
+These scripts accompany *Transcendence of Sturmian affine series and the critical width for rational powers* by Elias De Jesús. They use only the Python standard library. Extract all files into one directory. Run Python 3.10 or newer with assertions enabled. Reference output was produced with Python 3.12.16.
+
+    python3 -B verify_affine.py
+    python3 -B verify_flp.py
+    python3 -B verify_additions.py
+
+Each script should exit successfully. Compare the outputs to affine.txt, flp.txt and additions.txt respectively. On systems with a different line-ending convention, compare as text. The affine script imports two functions from verify_flp.py.
+
+## Meaning of the checks
+
+- verify_affine.py compares the signed coefficients of monomials in the slopes and translations in a finite version of equation (3). It also tests exact compositions, the commuting case, the example normalizations and both block alphabets.
+- verify_flp.py checks balance and shift selection, divisibility, grouped errors, both arc endpoints, intervals that cross zero, missing observations, and a finite periodic example at 5/2.
+- verify_additions.py checks the affine conjugacy on page 13 on every sign string of lengths 1 to 9. It also checks the divisibility behind the repetition argument on page 2, and the endpoint term when a last swapped pair is incomplete.
+
+In the truncated test, let L be the compared length and Q the product for the first b letters. Assume E_0 = 0, E_L = ±1 and separated interchanges. The difference P_(b+L) − P_b − Q P_L includes the usual terms for complete swaps with j < L. Its remaining contribution is Q T_(L−1) E_L (c_1 − c_0). The infinite identity follows by the proof in the paper.
+
+The test cases illustrate finite identities. They cannot validate a limiting argument, the Subspace Theorem, literature priority or correctness of the paper as a whole. No network access is required.
+
+
+## Combined run and ternary term check
+
+From this directory, run `python3 -B run_all.py` to test the three scripts above and `verify_ternary.py`. The runner also works when called by path from another directory. It compares each result with its corresponding reference file and returns a nonzero status if any script fails or its output differs. The tests never overwrite the reference files.
+
+The additional ternary test covers the first 4,096 indices with exact integers and fractions. For each j, the integer k given by `(3**j).bit_length() - 1` satisfies 2^k ≤ 3^j < 2^(k+1). Thus a_j = 3^(j−1)/2^k is at least 1/3 in the real absolute value, while its 3-adic valuation is j−1. The real series diverges and the 3-adic series converges. These observations do not by themselves imply transcendence.

@@ -1,0 +1,11 @@
+Balanced words at lengths 2..13 1140 finite sparse identities 6536
+p/q=5/2, repeated 00101. Columns are N, least positive z0, bit length
+8 92 7
+16 2140 12
+32 3639543900 32
+64 5093281422226950236 63
+128 222344217118401757083569376533981104220 128
+256 55443932803254214491532049401185512942351389359784570107480336862502213060700 255
+Tests of clipped windows, signed multipliers and widened arcs 1248
+{'arcs': 290, 'both_endpoints': 122, 'wrapping': 6}
+All finite checks passed. No asymptotic claim follows from the tests.

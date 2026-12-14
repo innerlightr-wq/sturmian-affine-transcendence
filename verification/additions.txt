@@ -1,0 +1,4 @@
+Conjugacy, both coefficients, all sign strings of lengths 1..9: 1022
+Repeated-factor congruences: 8870 with nonzero initial difference: 8811
+Truncated swaps, positive and negative: 610 610 including complete pairs: 232
+Finite checks passed.
