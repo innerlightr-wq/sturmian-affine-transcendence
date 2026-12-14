@@ -56,6 +56,23 @@ Full texts are in `LICENSES/`, each directory carries a `LICENSE` note, every
 script carries an SPDX identifier, and `CITATION.cff` declares both. Copyright
 (c) 2026 Elias De Jesús.
 
+### Presentation
+
+The manuscript was reformatted to the author's usual house style: `amsart` at
+11pt with `reqno`, 1.15in margins, `blue!55!black` links, citations and
+cross-references, amsart title block with abstract, MSC 2020 classification and
+keywords, small-caps section headings, run-in bold subsections and amsart
+bibliography styling. The previous teal `fancyhdr` decoration, the custom
+sectioning macros and the manual page breaks were removed, so pagination is now
+natural: the paper sets in 11 pages rather than 14.
+
+This is a presentation change only. All mathematical content is unchanged, and
+this was checked rather than assumed: the word multiset of the extracted text
+is identical apart from the old page footer, the title case and hyphenation
+artefacts; the nine numbered results keep the numbers 1 to 9 with the same
+names; the tagged equations (1) to (11), the citation labels [1] to [19] and
+the nine section numbers are unchanged; and no cross-reference is unresolved.
+
 ### Verification
 
 `verify_ternary.py` and its reference output were added, together with

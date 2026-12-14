@@ -30,7 +30,7 @@ disabled.
 | Path | What it is |
 | --- | --- |
 | [`paper/main.tex`](paper/main.tex) | complete LaTeX source, self-contained |
-| [`paper/Sturmian-Affine.pdf`](paper/Sturmian-Affine.pdf) | the manuscript, 14 pages |
+| [`paper/Sturmian-Affine.pdf`](paper/Sturmian-Affine.pdf) | the manuscript, 11 pages |
 | [`verification/`](verification/) | the four check scripts, their reference outputs and [notes](verification/README.md) |
 | [`LICENSE`](LICENSE) | the dual-licence statement (CC BY 4.0 for the paper, MIT for the code) |
 
@@ -77,7 +77,10 @@ cp paper/build/main.pdf paper/Sturmian-Affine.pdf
 ```
 
 Three passes settle the cross-references. `paper/build/` is disposable and is
-ignored by Git.
+ignored by Git. The class is `amsart` at 11pt with 1.15in margins and
+right-aligned equation numbers, matching the author's other papers; a build with
+shell escape disabled prints one benign `epstopdf` notice, since no EPS figures
+are present.
 
 ## Scope
 
