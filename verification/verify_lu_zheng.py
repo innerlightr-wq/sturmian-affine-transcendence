@@ -2,10 +2,14 @@
 # Copyright (c) 2026 Elias De Jesús
 """Exact finite tests for the Lu–Zheng endpoint note. Use Python 3.10 or later.
 
-These checks exercise signs, pair alignment, rotation bounds, and the
-telescoping identity. The lifts are constructed separately for each finite
-word. They provide no evidence for the existence of any infinite confined
-orbit and do not verify the Subspace Theorem.
+Every test is exact rational or integer arithmetic. The checks cover the width
+relations of Section 1, the mismatch bound of Lemma 5, the pair alignment of
+equation (3), the telescoped identity (4) together with the divisibility by
+q**N used in the case k = 0 of Lemma 6, the sign pattern of the powers of
+lambda, and both identities of Remark 8, for a nonempty prefix of either
+parity. The lifts are constructed separately for each finite word. The tests
+provide no evidence for the existence of any infinite confined orbit and do not
+verify the Subspace Theorem.
 """
 from fractions import Fraction
 from itertools import product
@@ -90,13 +94,21 @@ def check(base, m, top, offset, prefix, N):
     assert sum(v != 0 for v in e) <= h + 2 * errors
 
     z = finite_lifts(s, p, q)
-    # Equation (1) after multiplication by p**(N-1).
+    # Equation (4) after multiplication by p**(N-1).
     Y = p * (z[d] - z[0])
     residual = Y * p**(N-1) - scaled(e, -q, p)
     assert residual == (-q)**N * (z[N+d] - z[N])
+    # The divisibility by q**N used in the case k = 0 of Lemma 6.
     assert residual % q**N == 0
 
-    # Pairing and telescoping after multiplication by p**(2*K-1).
+    # Powers of lambda = -q/p alternate in sign and are at most one in
+    # modulus, so Lemma 6 must bound them in absolute value.
+    for i in range(0, N, 17):
+        assert ((-q)**i > 0) == (i % 2 == 0)
+        assert abs(Fraction((-q)**i, p**i)) <= 1
+
+    # Remark 8: pairing, and (2) telescoped from the index h of (3), both
+    # after multiplication by p**(2*K-1).
     paired = scaled(s[h:], -q, p)
     assert paired == (p - q) * scaled(block, q*q, p*p)
     assert paired == p**(2*K) * z[h] - (-q)**(2*K) * z[h+2*K]
@@ -107,6 +119,7 @@ def main():
         raise RuntimeError("Use normal Python mode with assertions enabled.")
     bases = [(3, 2), (4, 3), (5, 2), (7, 3), (7, 2), (7, 4), (11, 6), (13, 10)]
     prefixes = [(0, 0, 0), (1, -2, 1), (3, 1, 0), (4, -1, 1)]
+    assert {h % 2 for h, _, _ in prefixes if h > 0} == {0, 1}
     count = 0
     for args in product(bases, [2, 3, 5], [False, True], [0, 17],
                         prefixes, [127, 300]):

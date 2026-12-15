@@ -42,23 +42,22 @@ distribution modulo one, Sturmian word, Subspace Theorem, Lu--Zheng width}
 
 \begin{abstract}
 Let $p>q\ge2$ be coprime integers, $r=q/p$ and $B=-p/q$. Lu and Zheng proved
-that the orbit of $\xi B^n$ modulo one lies in no interval shorter than
-$W=(1+r-r^2)/p$, and asked whether an interval of that exact length can contain
+that for every real $\xi\ne0$ the orbit of $\xi B^n$ modulo one lies in no
+interval shorter than $W=(1+r-r^2)/p$, and asked whether an interval of that exact length can contain
 it. We show that it cannot: for every real $\xi\ne0$ the orbit leaves every
 closed arc of length $W$ infinitely often. At $B=-3/2$ this is the width
 $11/27$. The proof combines the Lu--Zheng classification of the extremal words,
 which forces a doubled Sturmian word, with a short-shift estimate and one
-application of Schlickewei's Subspace Theorem to a sparse telescoped sum. The
-hypothesis $q\ge2$ is used once, and the argument is silent for integer bases,
-where the width is attained.
+application of Schlickewei's Subspace Theorem to a sparse telescoped sum. For
+negative integer bases Lu and Zheng showed that the critical width is attained.
 \end{abstract}
 
 \maketitle
 
 \section{Statement}
 
-Write $\lfloor x\rfloor$ for the integer part and $\pi\colon\R\to\TT=\R/\Z$ for
-the projection. Throughout $p>q\ge2$ are coprime integers,
+Write $\{x\}=x-\lfloor x\rfloor$ for the fractional part and
+$\pi\colon\R\to\TT=\R/\Z$ for the projection. Throughout $p>q\ge2$ are coprime integers,
 \[
   r=\frac qp,\qquad \rho=\frac pq,\qquad B=-\rho,\qquad
   W=\frac{1+r-r^2}{p}.
@@ -69,9 +68,9 @@ real $\eta$ and all coprime $p>q\ge1$ with $\xi\notin\Q$ or $p/q\notin\Z$,
 \[
  \limsup_{n\to\infty}\{\xi B^n+\eta\}-\liminf_{n\to\infty}\{\xi B^n+\eta\}\ \ge\ W .
 \]
-In the sequel \cite{LZ2} they classify, for \emph{integer} bases, the $\xi$
-whose orbit lies in an interval of length exactly $W$, and ask whether this can
-happen for rational bases. We answer that question.
+In the sequel \cite{LZ2} they classify, for \emph{integer} bases and
+irrational $\xi$, those whose orbit lies in an interval of length exactly $W$,
+and ask whether this can happen for rational bases. We answer that question.
 
 \begin{theorem}\label{thm:main}
 Let $p>q\ge2$ be coprime. For every real $\xi\ne0$ and every closed arc
@@ -135,7 +134,8 @@ $y_n=-\frac1p\sum_{j\ge0}s_{n+j}(-r)^j$, so
 $t_{-r}(T^ns)=(-r)\sum_{j\ge0}s_{n+j}(-r)^j=rp\,y_n=q\,y_n$.
 \end{proof}
 
-Recall from \cite[Notation 1.1]{LZ2} that $Du=u_1u_1u_2u_2\cdots$ and that
+Recall from \cite[Notation 1.1]{LZ2}, with indices shifted to begin at $0$,
+that $Du=u_0u_0u_1u_1\cdots$ and that
 $\mathcal D$ is the set of infinite words over $\{0,1\}$ of the form
 $0^{\,l}(Du)$ or $1^{\,l}(Du)$ with $l\ge0$ and $u$ Sturmian.
 
@@ -153,6 +153,9 @@ are $h\ge0$, $A\in\Z$ and a Sturmian word $u$ with
 \end{equation}
 
 \section{Two estimates}
+
+For a real $x$ let $\norm{x}$ denote the distance from $x$ to the nearest
+integer.
 
 \begin{lemma}[short shift]\label{lem:rot}
 Let $u$ be a Sturmian word of slope $\alpha$ and let $\delta>0$. For
@@ -194,51 +197,59 @@ shift with boundedly many mismatches on arbitrarily long prefixes would make
 $(s_n)$ eventually periodic.
 
 Put $\lambda=-q/p$, $D_i=z_{i+d}-z_i$, $e_i=s_{i+d}-s_i$ and $Y=pD_0$. Then
-$|Y|\asymp|\xi|\rho^{\,d}\to\infty$ and $|Y|\ll\rho^{\,d}$. From
+$|Y|\asymp|\xi|\rho^{\,d}\to\infty$ and $|Y|\le C_0\rho^{\,d}$ for a fixed
+$C_0>0$. From
 $e_i=pD_i+qD_{i+1}$ and $q\lambda^i=-p\lambda^{i+1}$ we get
 $e_i\lambda^i=pD_i\lambda^i-pD_{i+1}\lambda^{i+1}$, which telescopes:
 \begin{equation}\label{eq:tel}
   Y-\sum_{i=0}^{N-1}e_i\lambda^i\ =\ p\lambda^N D_N .
 \end{equation}
 
-The $e_i$ lie in a fixed finite set and only boundedly many are nonzero, so on a
-further infinite subsequence their number and ordered list of values are
-constant. Among all such representations choose one for which the sum in
-\eqref{eq:tel} is $\sum_{j=1}^{k}c_j\lambda^{i_j}$ with $k$ minimal, the
-$c_j\in\Q^\times$ fixed and the exponents $0\le i_j<N$ varying.
+The $e_i$ lie in a fixed finite set and only boundedly many are nonzero.
+On an infinite subsequence the sum in \eqref{eq:tel} therefore admits a
+representation $\sum_{j=1}^k c_j\lambda^{i_j}$ with fixed
+$c_j\in\Q^\times$ and variable integers $0\le i_j<N$.
+Choose the least $k$ among all such representations valid on
+any infinite subsequence, allowing the empty sum. Restrict to
+a subsequence realizing this minimum.
 
 If $k=0$ then \eqref{eq:tel} reads $Yp^{N-1}=(-q)^ND_N$, so $q^N\mid Y$ because
-$\gcd(p,q)=1$. But $0<|Y|\ll\rho^{\,d}\le q^Ne^{-\gamma N}<q^N$, a
-contradiction.
+$\gcd(p,q)=1$. But $0<|Y|\le C_0q^Ne^{-\gamma N}<q^N$ for all sufficiently
+large $N$, a contradiction.
 
 Let $k\ge1$ and set $S=\{\infty\}\cup\{\ell\ \text{prime}:\ell\mid pq\}$ and
 $x=(Y,\lambda^{i_1},\dots,\lambda^{i_k})$, a vector of $S$-integers with
 $n=k+1\ge2$ coordinates. At each place of $S$ take the $n$ coordinate forms,
 except that at each $\ell\mid q$ the first is replaced by
 $X_0-\sum_{j}c_jX_j$. At every place the forms are fixed and linearly
-independent. By \eqref{eq:tel} the value of the replaced form is
+independent, hence in general position, and there are as many of them as there
+are variables. By \eqref{eq:tel} the value of the replaced form is
 $p\lambda^ND_N$, and $D_N\in\Z$, $|p|_\ell=1$ give
 $|p\lambda^ND_N|_\ell\le|q|_\ell^{\,N}$; multiplying over $\ell\mid q$ yields a
 factor at most $q^{-N}$. Each $\lambda^{i_j}$ is an $S$-unit, so its coordinate
 forms contribute $1$ in total by the product formula, and $|Y|_\ell\le1$ at every
 finite place. Hence
 \[
- \prod_{\ell\in S}\ \prod_{i=1}^{n}|L_{i,\ell}(x)|_\ell\ \le\ |Y|\,q^{-N}\ \ll\ e^{-\gamma N}.
+ \prod_{\ell\in S}\ \prod_{i=1}^{n}|L_{i,\ell}(x)|_\ell\ \le\ |Y|\,q^{-N}\ \le\ C_0e^{-\gamma N}.
 \]
-Multiplying $x$ by $p^{N}$ and dividing by the greatest common divisor leaves the
-product unchanged, because both factors are $S$-units, and produces a primitive
-integer vector of sup norm at most $p^{N}\max(1,|Y|)\le e^{CN}$ for a fixed
-$C>0$. Schlickewei's Subspace Theorem in the form of \cite[Theorem 1.1]{E}
+Now multiply $x$ by $p^{N}$, clearing denominators, and divide by the greatest
+common divisor of the resulting coordinates. The gcd divides the nonzero
+coordinate $p^N\lambda^{i_1}=(-q)^{i_1}p^{N-i_1}$, so it is an $S$-unit; as
+both factors are $S$-units, the product above is unchanged. Denote the
+primitive vector by $x'$ and write $|x'|_\infty$ for its sup norm. Since
+$|x'|_\infty\le p^{N}\max(1,|Y|)\le e^{CN}$ for a fixed $C>0$, the product of
+the forms is at most $|x'|_\infty^{-\gamma/(2C)}$ for all sufficiently large
+$N$. Schlickewei's Subspace Theorem in the form of \cite[Theorem 1.1]{E}
 therefore places infinitely many of these vectors in one proper rational
 subspace, giving a fixed nontrivial relation
 $a_0Y+\sum_ja_j\lambda^{i_j}=0$ on an infinite subsequence.
 
-Since $|\lambda|<1$ the quantities $\lambda^{i_j}$ lie in $(0,1]$ while
-$|Y|\to\infty$, so $a_0=0$. Thus some $\lambda^{i_{j_0}}$ is a fixed rational
-combination of the others; substituting it into
-$\sum_jc_j\lambda^{i_j}$ represents the sum in \eqref{eq:tel} with $k-1$ terms
-and fixed rational coefficients on that subsequence, contradicting the
-minimality of $k$.
+Since $|\lambda^{i_j}|\le1$ for every $j$ while $|Y|\to\infty$,
+we have $a_0=0$. Some $a_{j_0}$ with $j_0\ge1$ is nonzero.
+Solving for $\lambda^{i_{j_0}}$ and substituting into the sum
+in \eqref{eq:tel} gives a representation with at most $k-1$ terms and
+fixed rational coefficients on that infinite subsequence,
+contrary to the minimality of $k$.
 \end{proof}
 
 \section{Proof of Theorem \ref{thm:main}}
@@ -269,21 +280,32 @@ orbit; equivalently the orbit leaves every such arc infinitely often.
 \end{proof}
 
 \begin{remark}[the boundary $q=1$]\label{rem:q1}
-The hypothesis $q\ge2$ enters only through \eqref{eq:delta}, which is vacuous
-for $q=1$ since then $\log q=0$ and no $\delta>0$ qualifies; equivalently
-Lemma \ref{lem:arith} becomes empty. This is as it must be: for integer bases
-$-b$ Lu and Zheng \cite[Theorem 1.2]{LZ2} exhibit irrational $\xi$ whose orbit
-does lie in an interval of length $b^{-1}+b^{-2}-b^{-3}$, which is $W$ with
-$p=b$, $q=1$.
+The assumption $q\ge2$ is used in Lemma~\ref{lem:basic}, where divisibility
+by every power of $q$ forces $D_n=0$, and in \eqref{eq:delta}, where
+$\log q>0$ permits the choice of $\delta$. For $q=1$ the
+divisibility condition is automatic, the lower bound in Lemma~\ref{lem:arith}
+is trivial and \eqref{eq:delta} has no positive solution. For negative integer
+bases $-b$, Lu and Zheng \cite[Theorem 1.2]{LZ2} exhibit irrational $\xi$
+attaining the width $b^{-1}+b^{-2}-b^{-3}$, which is $W$ with $p=b$, $q=1$.
 \end{remark}
 
-\begin{remark}[a paired-series variant]
-Pairing the doubled word gives
-$\sum_{k\ge0}(Du)_k(-r)^k=(1-r)\sum_{j\ge0}u_j(r^2)^j$, so \eqref{eq:tel}
-with $d=0$ expresses a Sturmian series of positive ratio $r^2=q^2/p^2$ as a
-rational number in $\Q_\ell$ for any prime $\ell\mid q$. One may finish from
-there with a transcendence or irrationality statement for such series; the proof
-above avoids this and uses only \cite[Theorem 1.1]{E}.
+\begin{remark}[a paired-series variant]\label{rem:pair}
+Put $\lambda=-q/p$ and fix a prime $\ell\mid q$. Telescoping
+\eqref{eq:s} from the index $h$ in \eqref{eq:form} gives
+\[
+  \sum_{i=0}^{N-1}s_{h+i}\lambda^i
+  =p z_h-p\lambda^N z_{h+N}
+\]
+for every $N\ge1$. Since $z_{h+N}\in\Z$ and $|\lambda|_\ell<1$, the right
+side tends to $p z_h$ in $\Q_\ell$ as $N\to\infty$. Pairing consecutive
+terms on the left by \eqref{eq:form} gives
+\[
+  \sum_{j\ge0}u_j r^{2j}
+  =\frac{p z_h}{1-r}-\frac{A}{1-r^2}\in\Q .
+\]
+Thus an irrationality result for this series in $\Q_\ell$
+would give a second route to the contradiction. The proof of
+Theorem~\ref{thm:main} above requires no such result.
 \end{remark}
 
 \begin{remark}[scope]
@@ -295,10 +317,15 @@ the short-shift method is that of \cite[\S7]{DJ}.
 \end{remark}
 
 \subsection*{Reproducibility and AI assistance}
-The script \texttt{verify\_lu\_zheng.py} in the accompanying \texttt{verification} directory checks the
-finite identities behind \S2 and \eqref{eq:tel} in exact arithmetic, over
-several bases and both coding conventions; it provides no evidence for the
-existence of a confined orbit and does not verify the Subspace Theorem. ChatGPT
+The script \texttt{verify\_lu\_zheng.py} in the accompanying \texttt{verification} directory checks, in
+exact rational arithmetic over eight bases and both coding conventions, the
+width relations of \S1, the mismatch bound of Lemma \ref{lem:rot}, the pair
+alignment \eqref{eq:form}, the telescoped identity \eqref{eq:tel} together with
+the divisibility by $q^N$ used in the case $k=0$ of Lemma \ref{lem:arith}, the
+sign pattern of the powers of $\lambda$, and both identities of Remark
+\ref{rem:pair}, for a nonempty prefix of either parity. It provides no evidence
+for the existence of a confined orbit and does not verify the Subspace
+Theorem. ChatGPT
 assisted with the mathematical development, drafting and computation. Claude
 audited the argument against the cited sources, re-derived the identities
 independently and prepared this note. These checks do not constitute peer review

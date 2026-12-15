@@ -44,7 +44,7 @@ disabled.
 | --- | --- |
 | [`paper/main.tex`](paper/main.tex) | complete LaTeX source, self-contained |
 | [`paper/Sturmian-Affine.pdf`](paper/Sturmian-Affine.pdf) | the manuscript, 11 pages |
-| [`paper/lu-zheng/`](paper/lu-zheng/) | companion note *Negative rational powers at the Lu–Zheng width* (4 pages), source and PDF |
+| [`paper/lu-zheng/`](paper/lu-zheng/) | companion note *Negative rational powers at the Lu–Zheng width* (5 pages), source and PDF |
 | [`verification/`](verification/) | the five check scripts, their reference outputs and [notes](verification/README.md) |
 | [`LICENSE`](LICENSE) | the dual-licence statement (CC BY 4.0 for the paper, MIT for the code) |
 
