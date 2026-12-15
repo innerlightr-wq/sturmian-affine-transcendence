@@ -1,8 +1,15 @@
 # Changelog
 
-## Unreleased
+## v1.1.0 — 15 December 2026
 
 ### Added — companion note on negative rational powers
+
+**Companion note:** Elias De Jesús (2026), *Negative Rational Powers at the
+Lu–Zheng Width*, Zenodo, <https://doi.org/10.5281/zenodo.25241486>. The concept
+DOI <https://doi.org/10.5281/zenodo.25241485> resolves to the latest version.
+Licensed CC BY 4.0. The PDF in `paper/lu-zheng/` is byte-identical to the
+deposited file (sha256 `f6d7eeed8f9d21116d37742c6497e3c82dcfb7873208f1dcfa19fffabd3a3d56`,
+421,681 bytes).
 
 `paper/lu-zheng/` contains *Negative rational powers at the Lu–Zheng width*
 (5 pages, CC BY 4.0), a standalone note proving that for coprime `p > q ≥ 2`
@@ -21,8 +28,32 @@ attained.
 
 `verification/verify_lu_zheng.py` and `verification/lu_zheng.txt` were added and
 `lu_zheng` appended to `CASES` in `verification/run_all.py`; all five checks
-pass. The original manuscript and PDF are unchanged, and the published record
-and its identifiers are untouched.
+pass.
+
+### Changed
+
+The README presents both papers as related works, with the new DOI badge,
+citation, BibTeX entry and a summary of how the positive-base and negative-base
+critical widths relate. `CITATION.cff` records the note's version and concept
+DOIs under `identifiers` and the note itself under `references`; the preferred
+citation and the manuscript's own identifiers are unchanged. The licence
+statement now lists the note's source and PDF under CC BY 4.0.
+
+### Fixed — corrections to the note before deposit
+
+Three defects in the first draft of the note were corrected, none of which
+changed the statement of Theorem 1 or any equation number. In Lemma 6 the
+powers of `λ = −q/p` alternate in sign, so the step concluding `a₀ = 0` now
+uses `|λ^{i_j}| ≤ 1`; the bound `e^{−γN}` on the product of the forms is
+converted into the power of the sup norm that the Subspace Theorem requires;
+and the family over which the number of terms is minimised is stated
+explicitly. Remark 8 invoked the telescoped identity with `d = 0`, which makes
+every difference vanish, and now telescopes equation (2) from the index `h`
+instead. The claim that `q ≥ 2` is used once was withdrawn: it is used in
+Lemma 2 and in equation (5).
+
+The original manuscript, its PDF, its identifiers and its publication history
+are unchanged.
 
 ## v1.0.0 — 14 December 2026
 

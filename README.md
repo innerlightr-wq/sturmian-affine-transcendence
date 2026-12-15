@@ -1,9 +1,21 @@
 # Transcendence of Sturmian affine series and the critical width for rational powers
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25209698.svg)](https://doi.org/10.5281/zenodo.25209698)
+[![manuscript DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25209698.svg)](https://doi.org/10.5281/zenodo.25209698)
+[![companion note DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25241486.svg)](https://doi.org/10.5281/zenodo.25241486)
 [![checks](https://github.com/innerlightr-wq/sturmian-affine-transcendence/actions/workflows/checks.yml/badge.svg)](https://github.com/innerlightr-wq/sturmian-affine-transcendence/actions/workflows/checks.yml)
 
-**Elias De Jesús** · manuscript dated 14 December 2026
+**Elias De Jesús**
+
+This repository holds two published papers and the exact finite computations
+that accompany them. Both ask how narrowly the fractional parts of a rational
+power can be confined; one treats positive bases, the other negative.
+
+| Paper | Base | Critical width | Record |
+| --- | --- | --- | --- |
+| [*Transcendence of Sturmian affine series and the critical width for rational powers*](paper/Sturmian-Affine.pdf) — 11 pages, 14 December 2026 | `p/q` | `1/p` | [doi:10.5281/zenodo.25209698](https://doi.org/10.5281/zenodo.25209698) |
+| [*Negative rational powers at the Lu–Zheng width*](paper/lu-zheng/Lu-Zheng-Endpoint.pdf) — 5 pages, 15 December 2026 | `−p/q` | `(1+r−r²)/p` | [doi:10.5281/zenodo.25241486](https://doi.org/10.5281/zenodo.25241486) |
+
+## The manuscript
 
 The manuscript is published in two places:
 
@@ -25,8 +37,33 @@ commute. The second proof is a finite estimate that tolerates missing
 observations and gives, uniformly in the arc, an escape count through time `T`
 growing faster than `log T`.
 
-This repository holds the manuscript source and the exact finite computations
-that accompany it.
+## The companion note
+
+For coprime `p > q ≥ 2`, `r = q/p` and `B = −p/q`, Lu and Zheng proved that the
+fractional parts of `ξBⁿ` lie in no interval shorter than `W = (1+r−r²)/p`, and
+asked whether an interval of exactly that length can contain them. The note
+answers that question: for every real `ξ ≠ 0` the orbit leaves every closed arc
+of length `W` infinitely often. At `B = −3/2` the width is `11/27`.
+
+The proof quotes Lu and Zheng's classification of the extremal words, which
+forces a doubled Sturmian word after a finite prefix, adds a short-shift
+estimate, and applies Schlickewei's Subspace Theorem to a sparse telescoped sum.
+No theorem of the manuscript is assumed.
+
+### How the two results relate
+
+The same base data `p > q ≥ 2` with opposite signs. For the positive base `p/q`
+the critical width is `1/p`; for the negative base `−p/q` it is `(1+r−r²)/p`,
+strictly larger because `r(1−r) > 0`. At `(p,q) = (3,2)` the two widths are
+`1/3` and `11/27`.
+
+Both proofs route confinement through a Sturmian word and finish with the
+Subspace Theorem, and the note reuses the short-shift estimate of §7 of the
+manuscript. They differ in the symbolic input: a positive base yields a Sturmian
+word directly, while a negative base yields a *doubled* Sturmian word, by Lu and
+Zheng's classification. Both results assume `q ≥ 2`. For integer bases
+confinement is possible, and for negative integer bases `−b` Lu and Zheng
+exhibit irrational `ξ` whose orbit attains the width `b⁻¹+b⁻²−b⁻³`.
 
 ## Run the checks
 
@@ -34,7 +71,7 @@ that accompany it.
 python3 -B verification/run_all.py
 ```
 
-It runs all four scripts and compares each one's output with its reference file,
+It runs all five scripts and compares each one's output with its reference file,
 exiting non-zero if any script fails, its output differs, or assertions are
 disabled.
 
@@ -44,7 +81,8 @@ disabled.
 | --- | --- |
 | [`paper/main.tex`](paper/main.tex) | complete LaTeX source, self-contained |
 | [`paper/Sturmian-Affine.pdf`](paper/Sturmian-Affine.pdf) | the manuscript, 11 pages |
-| [`paper/lu-zheng/`](paper/lu-zheng/) | companion note *Negative rational powers at the Lu–Zheng width* (5 pages), source and PDF |
+| [`paper/lu-zheng/main.tex`](paper/lu-zheng/main.tex) | LaTeX source of the companion note, self-contained |
+| [`paper/lu-zheng/Lu-Zheng-Endpoint.pdf`](paper/lu-zheng/Lu-Zheng-Endpoint.pdf) | the companion note, 5 pages, as deposited |
 | [`verification/`](verification/) | the five check scripts, their reference outputs and [notes](verification/README.md) |
 | [`LICENSE`](LICENSE) | the dual-licence statement (CC BY 4.0 for the paper, MIT for the code) |
 
@@ -56,7 +94,7 @@ disabled.
 | [`verify_flp.py`](verification/verify_flp.py) | balance and shift selection; divisibility; grouped errors; both arc endpoints; arcs crossing zero; missing observations; a finite periodic example at `5/2` |
 | [`verify_additions.py`](verification/verify_additions.py) | the affine conjugacy `H(X) = 4X − 69/17` on every sign string of length 1 to 9; the divisibility behind the repetition comparison; the endpoint term when a final swapped pair is incomplete |
 | [`verify_ternary.py`](verification/verify_ternary.py) | the ternary summands `3^(j−1)/2^⌊j log₂ 3⌋` for `j = 1..4096`: real bounds `1/3 < a_j < 2/3`, successive ratios `3/2` and `3/4`, and 3-adic valuation `j − 1` |
-| [`verify_lu_zheng.py`](verification/verify_lu_zheng.py) | identities of the companion note over eight negative rational bases and both coding conventions: the width relations, the short-shift mismatch bound, the doubled-Sturmian construction, the telescoped identity and the pairing |
+| [`verify_lu_zheng.py`](verification/verify_lu_zheng.py) | identities of the companion note over eight negative rational bases and both coding conventions: the width relations, the short-shift mismatch bound, the doubled-Sturmian construction, the telescoped identity with the divisibility used in its empty case, the alternating sign pattern of the powers of `λ`, and both identities of Remark 8 |
 
 `verify_affine.py` imports two functions from `verify_flp.py`, so keep them in
 the same directory.
@@ -120,7 +158,9 @@ proof assistant.
 
 ## Citation
 
-Cite the manuscript, not this repository:
+Cite the papers, not this repository.
+
+### The manuscript
 
 > Elias De Jesús. (2026). *Transcendence of Sturmian Affine Series and the
 > Critical Width for Rational Powers*. Zenodo.
@@ -143,6 +183,26 @@ Cite the manuscript, not this repository:
 manuscript is also available as `hexagon:2612.02137v1` at
 <https://hexagonmath.org/2612.02137v1>.
 
+### The companion note
+
+> Elias De Jesús. (2026). *Negative Rational Powers at the Lu–Zheng Width*.
+> Zenodo. <https://doi.org/10.5281/zenodo.25241486>
+
+```bibtex
+@misc{DeJesus2026LuZhengWidth,
+  author       = {De Jes\'us, Elias},
+  title        = {Negative Rational Powers at the {L}u--{Z}heng Width},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25241486},
+  url          = {https://doi.org/10.5281/zenodo.25241486}
+}
+```
+
+`10.5281/zenodo.25241486` is the DOI of this version; the concept DOI
+`10.5281/zenodo.25241485` always resolves to the latest version. The note is
+published on Zenodo and in this repository only.
+
 [`CITATION.cff`](CITATION.cff) carries the same metadata in machine-readable
 form.
 
@@ -163,6 +223,8 @@ material is redistributed here; cited works remain under their own terms.
 
 ## Status
 
-The manuscript is published on Zenodo and in Hexagon Math; this repository is
-the supporting material. The Zenodo record carries the PDF, so the LaTeX source
-and the verification scripts are distributed here. See [CHANGELOG.md](CHANGELOG.md).
+The manuscript is published on Zenodo and in Hexagon Math, and the companion
+note on Zenodo; this repository is the supporting material. Each Zenodo record
+carries only its PDF, so the LaTeX sources and the verification scripts are
+distributed here. The PDF of the note in `paper/lu-zheng/` is byte-identical to
+the deposited file. See [CHANGELOG.md](CHANGELOG.md).

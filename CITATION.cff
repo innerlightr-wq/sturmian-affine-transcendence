@@ -1,17 +1,19 @@
 cff-version: 1.2.0
 message: >-
   If you use this work, please cite the manuscript given under
-  preferred-citation, not this repository.
+  preferred-citation, not this repository. For the companion note on negative
+  rational powers, cite the entry under references.
 title: >-
   Transcendence of Sturmian affine series and the critical width for rational
   powers — manuscript source and finite checks
 abstract: >-
-  Supporting repository for the manuscript. Contains the LaTeX source, the
-  built PDF, and exact finite computations that illustrate identities used in
-  the proofs.
+  Supporting repository for the manuscript and its companion note on negative
+  rational powers at the Lu–Zheng width. Contains the LaTeX sources, the built
+  PDFs, and exact finite computations that illustrate identities used in the
+  proofs.
 type: software
-version: 1.0.0
-date-released: 2026-12-14
+version: 1.1.0
+date-released: 2026-12-15
 repository-code: https://github.com/innerlightr-wq/sturmian-affine-transcendence
 license:
   - CC-BY-4.0
@@ -26,6 +28,8 @@ keywords:
   - Subspace Theorem
   - transcendence
   - Diophantine approximation
+  - negative rational base
+  - Lu-Zheng width
 preferred-citation:
   type: manuscript
   title: >-
@@ -53,3 +57,26 @@ identifiers:
     description: >-
       Hexagon Math identifier of the same manuscript,
       https://hexagonmath.org/2612.02137v1
+  - type: doi
+    value: 10.5281/zenodo.25241486
+    description: DOI of the published companion note (this version)
+  - type: doi
+    value: 10.5281/zenodo.25241485
+    description: >-
+      Concept DOI of the companion note, resolving to the latest version
+references:
+  - type: manuscript
+    title: Negative Rational Powers at the Lu–Zheng Width
+    authors:
+      - family-names: De Jesús
+        given-names: Elias
+    year: 2026
+    month: 12
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.25241486
+    url: https://doi.org/10.5281/zenodo.25241486
+    license: CC-BY-4.0
+    notes: >-
+      Companion note published on Zenodo; its LaTeX source and PDF are in
+      paper/lu-zheng/ of this repository.

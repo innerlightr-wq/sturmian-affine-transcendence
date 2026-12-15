@@ -28,13 +28,18 @@ The additional ternary test covers the first 4,096 indices with exact integers a
 
 ## Companion note on negative rational powers
 
-`verify_lu_zheng.py` accompanies `paper/lu-zheng/`. It checks, in exact
-arithmetic and over eight bases with both Sturmian coding conventions, the
-identities behind that note: the width relations `W = (1+r−r²)/p` and
-`qW = r+r²−r³`; the short-shift bound `4⌈N/H⌉` on mismatches; the construction
-of a doubled Sturmian word with a finite prefix; the telescoped identity
-`Y − Σ e_i λ^i = p λ^N D_N` and the divisibility `q^N | Y` in the empty case;
-and the pairing `Σ (Du)_k(−r)^k = (1−r) Σ u_j (r²)^j`.
+`verify_lu_zheng.py` accompanies `paper/lu-zheng/`, published as
+[doi:10.5281/zenodo.25241486](https://doi.org/10.5281/zenodo.25241486). It
+checks, in exact arithmetic and over eight bases with both Sturmian coding
+conventions, the identities behind that note: the width relations
+`W = (1+r−r²)/p` and `qW = r+r²−r³`; the short-shift bound `4⌈N/H⌉` on
+mismatches; the construction of a doubled Sturmian word with a finite prefix;
+the telescoped identity `Y − Σ e_i λ^i = p λ^N D_N` together with the
+divisibility `q^N | Y` used in the empty case of Lemma 6; the alternating sign
+pattern of the powers of `λ = −q/p`, which is why that lemma bounds them in
+absolute value; and both identities of Remark 8, namely the pairing
+`Σ (Du)_k(−r)^k = (1−r) Σ u_j (r²)^j` and equation (2) telescoped from the
+index `h`, for a nonempty prefix of either parity.
 
 The lifts are constructed separately for each finite word. These checks give no
 evidence for the existence of any infinite confined orbit and do not verify the
