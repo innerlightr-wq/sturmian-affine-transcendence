@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-CASES = ("affine", "flp", "additions", "ternary")
+CASES = ("affine", "flp", "additions", "ternary", "lu_zheng")
 
 
 def main():

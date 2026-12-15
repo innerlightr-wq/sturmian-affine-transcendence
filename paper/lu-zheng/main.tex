@@ -1,0 +1,323 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,
+  pdftitle={Negative rational powers at the Lu-Zheng width},
+  pdfauthor={Elias De Jesus},
+  pdfsubject={Distribution modulo one; negative rational base; Sturmian words; Subspace Theorem},
+  pdfkeywords={alternating geometric progression, negative rational base, distribution modulo one,
+    Sturmian word, Subspace Theorem, Lu-Zheng width}]{hyperref}
+\usepackage{url}
+
+\emergencystretch=2em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\TT}{\mathbb T}\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\begin{document}
+
+\title[Negative rational powers at the Lu--Zheng width]
+      {Negative rational powers\\at the Lu--Zheng width}
+\author{Elias De Jes\'us}
+\address{Independent Researcher}
+\email{dejesuselias10@gmail.com}
+\urladdr{https://orcid.org/0009-0007-0190-9143}
+\date{15 December 2026}
+
+\subjclass[2020]{Primary 11J71; Secondary 11J81, 68R15}
+\keywords{Alternating geometric progression, negative rational base,
+distribution modulo one, Sturmian word, Subspace Theorem, Lu--Zheng width}
+
+\begin{abstract}
+Let $p>q\ge2$ be coprime integers, $r=q/p$ and $B=-p/q$. Lu and Zheng proved
+that the orbit of $\xi B^n$ modulo one lies in no interval shorter than
+$W=(1+r-r^2)/p$, and asked whether an interval of that exact length can contain
+it. We show that it cannot: for every real $\xi\ne0$ the orbit leaves every
+closed arc of length $W$ infinitely often. At $B=-3/2$ this is the width
+$11/27$. The proof combines the Lu--Zheng classification of the extremal words,
+which forces a doubled Sturmian word, with a short-shift estimate and one
+application of Schlickewei's Subspace Theorem to a sparse telescoped sum. The
+hypothesis $q\ge2$ is used once, and the argument is silent for integer bases,
+where the width is attained.
+\end{abstract}
+
+\maketitle
+
+\section{Statement}
+
+Write $\lfloor x\rfloor$ for the integer part and $\pi\colon\R\to\TT=\R/\Z$ for
+the projection. Throughout $p>q\ge2$ are coprime integers,
+\[
+  r=\frac qp,\qquad \rho=\frac pq,\qquad B=-\rho,\qquad
+  W=\frac{1+r-r^2}{p}.
+\]
+
+Lu and Zheng \cite[Theorem 1.1]{LZ1} proved that for every real $\xi\ne0$, every
+real $\eta$ and all coprime $p>q\ge1$ with $\xi\notin\Q$ or $p/q\notin\Z$,
+\[
+ \limsup_{n\to\infty}\{\xi B^n+\eta\}-\liminf_{n\to\infty}\{\xi B^n+\eta\}\ \ge\ W .
+\]
+In the sequel \cite{LZ2} they classify, for \emph{integer} bases, the $\xi$
+whose orbit lies in an interval of length exactly $W$, and ask whether this can
+happen for rational bases. We answer that question.
+
+\begin{theorem}\label{thm:main}
+Let $p>q\ge2$ be coprime. For every real $\xi\ne0$ and every closed arc
+$I\subseteq\TT$ of length $W=(1+r-r^2)/p$, infinitely many $n\ge0$ satisfy
+$\pi(\xi B^n)\notin I$.
+\end{theorem}
+
+For $(p,q)=(3,2)$ the width is $11/27$: every nonzero orbit of $-3/2$ leaves
+each closed arc of length $11/27$ infinitely often.
+
+The method is the one developed for positive bases in \cite[\S7]{DJ}: a short
+shift of a Sturmian word produces an approximate period with boundedly many
+mismatches, and the Subspace Theorem converts that into an arithmetic
+contradiction. We reproduce the estimate we need rather than quoting it, so no
+theorem of \cite{DJ} is assumed here.
+
+\section{From confinement to a doubled Sturmian word}
+
+Suppose the conclusion fails, so that $\pi(\xi B^n)\in I$ for all but finitely
+many $n$. Replacing $\xi$ by $\xi B^{n_0}$ we may assume this for all $n\ge0$.
+Since $W<1$ we may lift $I$ to a closed real interval $[a,a+W]$, allowing
+$a+W>1$ when the arc wraps across zero, and write uniquely
+\begin{equation}\label{eq:lift}
+  \xi B^n=z_n+y_n,\qquad z_n\in\Z,\quad y_n\in[a,a+W].
+\end{equation}
+Put
+\begin{equation}\label{eq:s}
+  s_n=p\,z_n+q\,z_{n+1}\qquad(n\ge0).
+\end{equation}
+
+\begin{lemma}\label{lem:basic}
+$s_n=-p\,y_n-q\,y_{n+1}$ for all $n$, so $(s_n)$ is a bounded sequence of
+integers; and $(s_n)$ is not eventually periodic.
+\end{lemma}
+
+\begin{proof}
+From $\xi B^{n+1}=-\rho\,\xi B^n$ and \eqref{eq:lift},
+$q(z_{n+1}+y_{n+1})=-p(z_n+y_n)$, which rearranges to the stated identity;
+boundedness follows from $y_n\in[a,a+W]$.
+
+Suppose $s_{n+d}=s_n$ for all large $n$, with $d\ge1$. Writing
+$D_n=z_{n+d}-z_n$, \eqref{eq:s} gives $p D_n+q D_{n+1}=0$ on a tail, so
+$D_{n+1}=-\rho D_n$. As $\gcd(p,q)=1$ and $D_{n+1}\in\Z$, we get $q\mid D_n$,
+and iterating, $q^{\,j}\mid D_n$ for every $j\ge1$; hence $D_n=0$ there. But
+$D_n=\xi B^n(B^d-1)+O(1)$ and $|B|>1$, $B^d\ne1$, so $|D_n|\to\infty$.
+\end{proof}
+
+For a bounded integer sequence $v$ and $0<r<1$ write
+$t_{-r}(v)=\sum_{j\ge0}v_j(-r)^{j+1}$, and let $T$ be the left shift.
+
+\begin{lemma}\label{lem:gen}
+$t_{-r}(T^ns)=q\,y_n$ for every $n\ge0$. Hence
+$\{t_{-r}(T^ns):n\ge0\}$ lies in the closed interval $[qa,q(a+W)]$, of length
+$qW=r+r^2-r^3$.
+\end{lemma}
+
+\begin{proof}
+Lemma \ref{lem:basic} gives $y_n=-s_n/p-r\,y_{n+1}$. Iterating and using
+$|r|<1$ with $(y_n)$ bounded,
+$y_n=-\frac1p\sum_{j\ge0}s_{n+j}(-r)^j$, so
+$t_{-r}(T^ns)=(-r)\sum_{j\ge0}s_{n+j}(-r)^j=rp\,y_n=q\,y_n$.
+\end{proof}
+
+Recall from \cite[Notation 1.1]{LZ2} that $Du=u_1u_1u_2u_2\cdots$ and that
+$\mathcal D$ is the set of infinite words over $\{0,1\}$ of the form
+$0^{\,l}(Du)$ or $1^{\,l}(Du)$ with $l\ge0$ and $u$ Sturmian.
+
+\begin{lemma}[{\cite[Theorem 1.4]{LZ2}}]\label{lem:LZ}
+Let $v$ be an aperiodic word over a finite set of integers and $0<r<1$. If
+$(t_{-r}(T^nv))_{n\ge0}$ is contained in an interval of length $r+r^2-r^3$, then
+there are $g\in\Z$ and $w\in\mathcal D$ with $v_i=-g+w_i$ for all $i$.
+\end{lemma}
+
+By Lemmas \ref{lem:basic}--\ref{lem:gen} this applies to $s$; a closed interval
+of length $r+r^2-r^3$ is in particular an interval of that length. Hence there
+are $h\ge0$, $A\in\Z$ and a Sturmian word $u$ with
+\begin{equation}\label{eq:form}
+  s_{h+2j}=s_{h+2j+1}=A+u_j\qquad(j\ge0).
+\end{equation}
+
+\section{Two estimates}
+
+\begin{lemma}[short shift]\label{lem:rot}
+Let $u$ be a Sturmian word of slope $\alpha$ and let $\delta>0$. For
+$N$ large put $H=\lfloor\delta N\rfloor$ and choose $1\le b\le H$ minimising
+$\eta=\norm{b\alpha}$. Then
+\[
+  \#\{0\le j<N:\ u_{j+b}\ne u_j\}\ \le\ 4\lceil N/H\rceil .
+\]
+\end{lemma}
+
+\begin{proof}
+By \cite[(1.1)--(1.2)]{LZ2} the symbol $u_j$ records whether $j\alpha+\beta$ lies
+in a fixed half-open arc of length $\alpha$, for one of the two coding
+conventions. Translation by $b\alpha$ moves a point a signed circular distance
+of magnitude $\eta$, so $u_{j+b}\ne u_j$ forces $j\alpha+\beta$ into one of the
+two closed arcs of length $\eta$ abutting the endpoints of that arc.
+
+Within any $H$ consecutive indices, two distinct sample points differ by
+$k\alpha$ with $1\le k\le H$, hence have circular distance
+$\norm{k\alpha}\ge\eta$ by minimality of $b$. A closed arc of length $\eta$
+therefore contains at most two of them. Two arcs and $\lceil N/H\rceil$ windows
+give the bound.
+\end{proof}
+
+\begin{lemma}[arithmetic lemma]\label{lem:arith}
+Let $\xi\ne0$ and let $z_n\in\Z$ satisfy $z_n=\xi B^n+O(1)$; put
+$s_n=pz_n+qz_{n+1}$. Along any sequence of pairs $N\to\infty$, $d=d_N\ge1$ for
+which $\#\{0\le i<N:\ s_{i+d}\ne s_i\}$ stays bounded and $(s_n)$ is not
+eventually periodic,
+\[
+  \liminf_{N\to\infty}\frac{d_N}{N}\ \ge\ \frac{\log q}{\log\rho}.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose instead that $d\log\rho\le N(\log q-\gamma)$ for some fixed $\gamma>0$
+along an infinite subsequence; restrict to it. Then $d\to\infty$, since a fixed
+shift with boundedly many mismatches on arbitrarily long prefixes would make
+$(s_n)$ eventually periodic.
+
+Put $\lambda=-q/p$, $D_i=z_{i+d}-z_i$, $e_i=s_{i+d}-s_i$ and $Y=pD_0$. Then
+$|Y|\asymp|\xi|\rho^{\,d}\to\infty$ and $|Y|\ll\rho^{\,d}$. From
+$e_i=pD_i+qD_{i+1}$ and $q\lambda^i=-p\lambda^{i+1}$ we get
+$e_i\lambda^i=pD_i\lambda^i-pD_{i+1}\lambda^{i+1}$, which telescopes:
+\begin{equation}\label{eq:tel}
+  Y-\sum_{i=0}^{N-1}e_i\lambda^i\ =\ p\lambda^N D_N .
+\end{equation}
+
+The $e_i$ lie in a fixed finite set and only boundedly many are nonzero, so on a
+further infinite subsequence their number and ordered list of values are
+constant. Among all such representations choose one for which the sum in
+\eqref{eq:tel} is $\sum_{j=1}^{k}c_j\lambda^{i_j}$ with $k$ minimal, the
+$c_j\in\Q^\times$ fixed and the exponents $0\le i_j<N$ varying.
+
+If $k=0$ then \eqref{eq:tel} reads $Yp^{N-1}=(-q)^ND_N$, so $q^N\mid Y$ because
+$\gcd(p,q)=1$. But $0<|Y|\ll\rho^{\,d}\le q^Ne^{-\gamma N}<q^N$, a
+contradiction.
+
+Let $k\ge1$ and set $S=\{\infty\}\cup\{\ell\ \text{prime}:\ell\mid pq\}$ and
+$x=(Y,\lambda^{i_1},\dots,\lambda^{i_k})$, a vector of $S$-integers with
+$n=k+1\ge2$ coordinates. At each place of $S$ take the $n$ coordinate forms,
+except that at each $\ell\mid q$ the first is replaced by
+$X_0-\sum_{j}c_jX_j$. At every place the forms are fixed and linearly
+independent. By \eqref{eq:tel} the value of the replaced form is
+$p\lambda^ND_N$, and $D_N\in\Z$, $|p|_\ell=1$ give
+$|p\lambda^ND_N|_\ell\le|q|_\ell^{\,N}$; multiplying over $\ell\mid q$ yields a
+factor at most $q^{-N}$. Each $\lambda^{i_j}$ is an $S$-unit, so its coordinate
+forms contribute $1$ in total by the product formula, and $|Y|_\ell\le1$ at every
+finite place. Hence
+\[
+ \prod_{\ell\in S}\ \prod_{i=1}^{n}|L_{i,\ell}(x)|_\ell\ \le\ |Y|\,q^{-N}\ \ll\ e^{-\gamma N}.
+\]
+Multiplying $x$ by $p^{N}$ and dividing by the greatest common divisor leaves the
+product unchanged, because both factors are $S$-units, and produces a primitive
+integer vector of sup norm at most $p^{N}\max(1,|Y|)\le e^{CN}$ for a fixed
+$C>0$. Schlickewei's Subspace Theorem in the form of \cite[Theorem 1.1]{E}
+therefore places infinitely many of these vectors in one proper rational
+subspace, giving a fixed nontrivial relation
+$a_0Y+\sum_ja_j\lambda^{i_j}=0$ on an infinite subsequence.
+
+Since $|\lambda|<1$ the quantities $\lambda^{i_j}$ lie in $(0,1]$ while
+$|Y|\to\infty$, so $a_0=0$. Thus some $\lambda^{i_{j_0}}$ is a fixed rational
+combination of the others; substituting it into
+$\sum_jc_j\lambda^{i_j}$ represents the sum in \eqref{eq:tel} with $k-1$ terms
+and fixed rational coefficients on that subsequence, contradicting the
+minimality of $k$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}
+
+\begin{proof}
+Assume the orbit is contained in a closed arc of length $W$ for all but finitely
+many $n$, and adopt the notation of \S2, so that \eqref{eq:form} holds with $u$
+Sturmian of some irrational slope $\alpha$.
+
+Fix $\delta$ with $0<\delta<\tfrac14$ and
+\begin{equation}\label{eq:delta}
+  2\delta\log\rho<\log q .
+\end{equation}
+For each large $N$ apply Lemma \ref{lem:rot} with $H=\lfloor\delta N\rfloor$,
+obtaining $1\le b\le\delta N$ with at most $4\lceil N/H\rceil=O_\delta(1)$
+indices $j<N$ where $u_{j+b}\ne u_j$. Put $d=2b$. By \eqref{eq:form}, a
+mismatch $s_{i+d}\ne s_i$ with $i\ge h$ occurs only at the two positions of a
+pair $j$ with $u_{j+b}\ne u_j$, so the first $N$ positions of $s$ carry at most
+$h+2\cdot O_\delta(1)=O_{\delta}(1)$ mismatches, a bound independent of $N$.
+
+Lemma \ref{lem:basic} supplies the aperiodicity needed in Lemma
+\ref{lem:arith}, which therefore gives
+$\liminf d/N\ge\log q/\log\rho$. But $d\le2\delta N$, so
+$\log q/\log\rho\le2\delta$, contradicting \eqref{eq:delta}.
+
+Hence no closed arc of length $W$ contains all but finitely many points of the
+orbit; equivalently the orbit leaves every such arc infinitely often.
+\end{proof}
+
+\begin{remark}[the boundary $q=1$]\label{rem:q1}
+The hypothesis $q\ge2$ enters only through \eqref{eq:delta}, which is vacuous
+for $q=1$ since then $\log q=0$ and no $\delta>0$ qualifies; equivalently
+Lemma \ref{lem:arith} becomes empty. This is as it must be: for integer bases
+$-b$ Lu and Zheng \cite[Theorem 1.2]{LZ2} exhibit irrational $\xi$ whose orbit
+does lie in an interval of length $b^{-1}+b^{-2}-b^{-3}$, which is $W$ with
+$p=b$, $q=1$.
+\end{remark}
+
+\begin{remark}[a paired-series variant]
+Pairing the doubled word gives
+$\sum_{k\ge0}(Du)_k(-r)^k=(1-r)\sum_{j\ge0}u_j(r^2)^j$, so \eqref{eq:tel}
+with $d=0$ expresses a Sturmian series of positive ratio $r^2=q^2/p^2$ as a
+rational number in $\Q_\ell$ for any prime $\ell\mid q$. One may finish from
+there with a transcendence or irrationality statement for such series; the proof
+above avoids this and uses only \cite[Theorem 1.1]{E}.
+\end{remark}
+
+\begin{remark}[scope]
+Theorem \ref{thm:main} asserts infinitely many escapes. It does not improve the
+lower bound of \cite{LZ1} on the limiting range, and gives neither a positive
+proportion of escapes nor a lower bound on the distance of escape. No priority
+is claimed: the classification used in \S2 is entirely due to Lu and Zheng, and
+the short-shift method is that of \cite[\S7]{DJ}.
+\end{remark}
+
+\subsection*{Reproducibility and AI assistance}
+The script \texttt{verify\_lu\_zheng.py} in the accompanying \texttt{verification} directory checks the
+finite identities behind \S2 and \eqref{eq:tel} in exact arithmetic, over
+several bases and both coding conventions; it provides no evidence for the
+existence of a confined orbit and does not verify the Subspace Theorem. ChatGPT
+assisted with the mathematical development, drafting and computation. Claude
+audited the argument against the cited sources, re-derived the identities
+independently and prepared this note. These checks do not constitute peer review
+or formal verification.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{DJ} E. De Jes\'us, \emph{Transcendence of Sturmian affine series and
+the critical width for rational powers}, 2026, \S7.
+\href{https://doi.org/10.5281/zenodo.25209698}{doi:10.5281/zenodo.25209698}.
+\bibitem{E} J.-H. Evertse, \emph{The $p$-adic Subspace Theorem}, Master course
+Diophantine equations, Leiden, 2011, Theorem 1.1 (Schlickewei, 1977).
+\href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}{Author's text}.
+\bibitem{LZ1} Q. Lu and W. Zheng, \emph{Fractional parts of powers of negative
+rationals}, Acta Arith. \textbf{224} (2026), no.~4, 387--394.
+\href{https://arxiv.org/abs/2603.16794}{arXiv:\allowbreak 2603.16794}.
+\bibitem{LZ2} Q. Lu and W. Zheng, \emph{Alternating geometric progressions
+modulo one and Sturmian words}, Comb. Number Theory \textbf{15} (2026), no.~3,
+227--238. \href{https://arxiv.org/abs/2603.22045}{arXiv:\allowbreak 2603.22045}.
+\end{thebibliography}
+
+\end{document}

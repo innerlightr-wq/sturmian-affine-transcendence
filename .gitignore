@@ -1,5 +1,6 @@
 # LaTeX build products
 paper/build/
+paper/lu-zheng/build/
 *.aux
 *.log
 *.out

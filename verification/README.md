@@ -21,6 +21,21 @@ The test cases illustrate finite identities. They cannot validate a limiting arg
 
 ## Combined run and ternary term check
 
-From this directory, run `python3 -B run_all.py` to test the three scripts above and `verify_ternary.py`. The runner also works when called by path from another directory. It compares each result with its corresponding reference file and returns a nonzero status if any script fails or its output differs. The tests never overwrite the reference files.
+From this directory, run `python3 -B run_all.py` to test the three scripts above, `verify_ternary.py` and `verify_lu_zheng.py`. The runner also works when called by path from another directory. It compares each result with its corresponding reference file and returns a nonzero status if any script fails or its output differs. The tests never overwrite the reference files.
 
 The additional ternary test covers the first 4,096 indices with exact integers and fractions. For each j, the integer k given by `(3**j).bit_length() - 1` satisfies 2^k ≤ 3^j < 2^(k+1). Thus a_j = 3^(j−1)/2^k is at least 1/3 in the real absolute value, while its 3-adic valuation is j−1. The real series diverges and the 3-adic series converges. These observations do not by themselves imply transcendence.
+
+
+## Companion note on negative rational powers
+
+`verify_lu_zheng.py` accompanies `paper/lu-zheng/`. It checks, in exact
+arithmetic and over eight bases with both Sturmian coding conventions, the
+identities behind that note: the width relations `W = (1+r−r²)/p` and
+`qW = r+r²−r³`; the short-shift bound `4⌈N/H⌉` on mismatches; the construction
+of a doubled Sturmian word with a finite prefix; the telescoped identity
+`Y − Σ e_i λ^i = p λ^N D_N` and the divisibility `q^N | Y` in the empty case;
+and the pairing `Σ (Du)_k(−r)^k = (1−r) Σ u_j (r²)^j`.
+
+The lifts are constructed separately for each finite word. These checks give no
+evidence for the existence of any infinite confined orbit and do not verify the
+Subspace Theorem.

@@ -1,5 +1,28 @@
 # Changelog
 
+## Unreleased
+
+### Added — companion note on negative rational powers
+
+`paper/lu-zheng/` contains *Negative rational powers at the Lu–Zheng width*
+(4 pages, CC BY 4.0), a standalone note proving that for coprime `p > q ≥ 2`
+and every real `ξ ≠ 0` the orbit of `ξ(−p/q)ⁿ` modulo one leaves every closed
+arc of length `(1+r−r²)/p` infinitely often, with `r = q/p`. At `−3/2` this is
+the width `11/27`. It answers, for rational bases, the question Lu and Zheng
+raise after Theorem 1.4 of *Alternating geometric progressions modulo one and
+Sturmian words*; they settle the integer-base case, where the width is attained.
+
+The proof uses their classification of the extremal words, a short-shift
+estimate adapted from §7 of the main paper, and one application of Schlickewei's
+Subspace Theorem to a sparse telescoped sum. No theorem of the main paper is
+assumed. The hypothesis `q ≥ 2` is used once, and the argument is silent for
+integer bases.
+
+`verification/verify_lu_zheng.py` and `verification/lu_zheng.txt` were added and
+`lu_zheng` appended to `CASES` in `verification/run_all.py`; all five checks
+pass. The original manuscript and PDF are unchanged, and the published record
+and its identifiers are untouched.
+
 ## v1.0.0 — 14 December 2026
 
 First public release, accompanying the published manuscript.

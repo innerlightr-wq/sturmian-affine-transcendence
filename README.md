@@ -44,7 +44,8 @@ disabled.
 | --- | --- |
 | [`paper/main.tex`](paper/main.tex) | complete LaTeX source, self-contained |
 | [`paper/Sturmian-Affine.pdf`](paper/Sturmian-Affine.pdf) | the manuscript, 11 pages |
-| [`verification/`](verification/) | the four check scripts, their reference outputs and [notes](verification/README.md) |
+| [`paper/lu-zheng/`](paper/lu-zheng/) | companion note *Negative rational powers at the Lu–Zheng width* (4 pages), source and PDF |
+| [`verification/`](verification/) | the five check scripts, their reference outputs and [notes](verification/README.md) |
 | [`LICENSE`](LICENSE) | the dual-licence statement (CC BY 4.0 for the paper, MIT for the code) |
 
 ## What the checks cover
@@ -55,6 +56,7 @@ disabled.
 | [`verify_flp.py`](verification/verify_flp.py) | balance and shift selection; divisibility; grouped errors; both arc endpoints; arcs crossing zero; missing observations; a finite periodic example at `5/2` |
 | [`verify_additions.py`](verification/verify_additions.py) | the affine conjugacy `H(X) = 4X − 69/17` on every sign string of length 1 to 9; the divisibility behind the repetition comparison; the endpoint term when a final swapped pair is incomplete |
 | [`verify_ternary.py`](verification/verify_ternary.py) | the ternary summands `3^(j−1)/2^⌊j log₂ 3⌋` for `j = 1..4096`: real bounds `1/3 < a_j < 2/3`, successive ratios `3/2` and `3/4`, and 3-adic valuation `j − 1` |
+| [`verify_lu_zheng.py`](verification/verify_lu_zheng.py) | identities of the companion note over eight negative rational bases and both coding conventions: the width relations, the short-shift mismatch bound, the doubled-Sturmian construction, the telescoped identity and the pairing |
 
 `verify_affine.py` imports two functions from `verify_flp.py`, so keep them in
 the same directory.
@@ -87,6 +89,16 @@ pdflatex -no-shell-escape -output-directory=paper/build paper/main.tex
 pdflatex -no-shell-escape -output-directory=paper/build paper/main.tex
 pdflatex -no-shell-escape -output-directory=paper/build paper/main.tex
 cp paper/build/main.pdf paper/Sturmian-Affine.pdf
+```
+
+The companion note builds the same way:
+
+```
+mkdir -p paper/lu-zheng/build
+pdflatex -no-shell-escape -output-directory=paper/lu-zheng/build paper/lu-zheng/main.tex
+pdflatex -no-shell-escape -output-directory=paper/lu-zheng/build paper/lu-zheng/main.tex
+pdflatex -no-shell-escape -output-directory=paper/lu-zheng/build paper/lu-zheng/main.tex
+cp paper/lu-zheng/build/main.pdf paper/lu-zheng/Lu-Zheng-Endpoint.pdf
 ```
 
 Three passes settle the cross-references. `paper/build/` is disposable and is
@@ -141,6 +153,7 @@ Two licences apply, split by directory. Copyright (c) 2026 Elias De Jesús.
 | Material | Licence |
 | --- | --- |
 | `paper/main.tex`, `paper/Sturmian-Affine.pdf` | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| `paper/lu-zheng/main.tex`, `paper/lu-zheng/Lu-Zheng-Endpoint.pdf` | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 | `verification/*.py` and their recorded outputs | [MIT](LICENSES/MIT.txt) |
 | `README.md`, `CHANGELOG.md`, `CITATION.cff`, workflow | CC BY 4.0 |
 
