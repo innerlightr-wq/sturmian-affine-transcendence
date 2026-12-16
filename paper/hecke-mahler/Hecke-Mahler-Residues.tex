@@ -1,0 +1,1040 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,
+  pdftitle={Algebraic independence of Hecke-Mahler series and their derivatives at positive algebraic points},
+  pdfauthor={Elias De Jesus},
+  pdfsubject={Transcendence; algebraic independence; Hecke-Mahler series; Subspace Theorem},
+  pdfkeywords={Hecke-Mahler series, algebraic independence, Euler derivatives, residue classes,
+    Subspace Theorem, continued fractions, curve periods}]{hyperref}
+\usepackage{url}
+\emergencystretch=2em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{inputthm}{Subspace Theorem}
+\newtheorem*{relthm}{Relative Subspace Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\F}{\mathcal F}
+\newcommand{\Qb}{\overline{\Q}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\bX}{\mathbf X}\newcommand{\bY}{\mathbf Y}\newcommand{\bP}{\mathbf P}
+\newcommand{\bQ}{\mathbf Q}\newcommand{\bV}{\mathbf V}\newcommand{\bA}{\mathbf A}
+\newcommand{\bT}{\mathbf T}\newcommand{\bU}{\mathbf U}\newcommand{\bC}{\mathbf C}
+\newcommand{\bg}{\mathbf g}
+\newcommand{\vin}{v_*}
+
+\begin{document}
+
+\title[Hecke--Mahler series at positive points]
+      {Algebraic independence of Hecke--Mahler series\\and their derivatives at positive algebraic points}
+\author{Elias De Jes\'us}
+\address{Independent Researcher}
+\email{dejesuselias10@gmail.com}
+\urladdr{https://orcid.org/0009-0007-0190-9143}
+\date{15 December 2026}
+
+\subjclass[2020]{Primary 11J81; Secondary 11J91, 11A55, 11J87}
+\keywords{Hecke--Mahler series, algebraic independence, Euler derivatives, residue
+classes, Subspace Theorem, continued fractions, curve periods}
+
+\begin{abstract}
+For irrational $\theta\in(0,1)$ let $H_\theta(z)=\sum_{j\ge0}\floor{j\theta}z^j$ and let
+$G_s$ collect the terms whose index lies in a fixed class $s$ modulo $e$. We prove that
+for distinct pairs $(z_i,s_i)$, with $z_i$ real algebraic in $(0,1)$, the values of all
+Euler derivatives $(D^rG_{s_i})(z_i)$, $D=z\,d/dz$, are algebraically independent over
+the algebraic numbers, provided the continued fraction denominators of $\theta$ satisfy
+$\log q_{k+1}=o(q_k)$; the assertion for derivatives is made under that condition
+throughout. For values alone no growth hypothesis is needed. The proof uses
+only the classical Subspace Theorem and never evaluates $H_\theta$ at a negative or
+nonreal point. Splitting by residue classes yields the values and first derivatives at
+$\pm x$ from data at the single positive point $x$, and a rank formula for all rational
+dilations $\{a\theta\}$. Using the Subspace Theorem with coefficients in the field of
+curve periods, we deduce that $\log2/\log3$, $H_\gamma(2/3)$, $H_\gamma(-2/3)$,
+$H_\gamma'(2/3)$ and $H_\gamma'(-2/3)$ are algebraically independent over $\Qb$, where
+$\gamma=\log2/\log3$; this last statement uses the relative input. For quadratic $\theta$
+the results over the algebraic numbers follow from work of Tanuma by Fourier inversion and
+the dilation reduction.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $\theta$ be irrational with $0<\theta<1$ and let
+\[
+ H_\theta(z)=\sum_{j\ge0}\floor{j\theta}z^j ,\qquad |z|<1,
+\]
+be the Hecke--Mahler series. Mahler proved that $H_\theta(\alpha)$ is transcendental for
+algebraic $\alpha$ with $0<|\alpha|<1$ when $\theta$ is a quadratic irrational, and the work
+of Loxton and van der Poorten removed the hypothesis on $\theta$ for this ordinary linear
+floor series \cite[and its reference~{[9]}]{lvdp}. Algebraic independence of
+several values is more delicate, and the known statements split according to the
+continued fraction of $\theta$; they are reviewed at the end of this section.
+
+This paper asks a question that does not mention several points at all. Fix one positive
+algebraic $x\in(0,1)$ and an integer $e\ge1$, and separate the coefficients of
+$H_\theta$ by the residue of their index:
+\begin{equation}\label{eq:Gs}
+ G_s(z)=\sum_{\substack{j\ge0\\ j\equiv s\ (\mathrm{mod}\ e)}}\floor{j\theta}z^j ,
+ \qquad s\in\Z/e\Z .
+\end{equation}
+Are the numbers $G_0(x),\dots,G_{e-1}(x)$ of \eqref{eq:Gs} algebraically independent? Their
+sum is $H_\theta(x)$, so the question is whether the single floor sequence $\floor{j\theta}$
+carries $e$ independent pieces of information when read along arithmetic progressions.
+Theorem~\ref{thm:main} says that it does, together with all Euler derivatives
+\[
+            D=z\frac{d}{dz},\qquad D^rG_s .
+\]
+
+Two features of this formulation drive everything. First, multiplying by $1-z^{en}$
+preserves every residue class, because $en\equiv0$ modulo $e$; this lets a shift by a
+continued fraction denominator $n$ act on each class separately. Second, the whole
+argument stays at positive real arguments. No value of $H_\theta$ at a negative or
+nonreal point is ever used, and the multiplicative weight
+$L(w)=-\log\bg^{w}$ attached to the points is injective on integer vectors precisely
+because the points are positive. This is what makes the proof short.
+
+\subsection*{The five numbers at $\pm2/3$}
+Before stating the general theorem we record the example that motivated it. Let
+\[
+ \gamma=\frac{\log2}{\log3},\qquad x=\frac23 ,
+\]
+and take $e=2$, so that $G_0$ and $G_1$ collect the even and odd indices. Then
+\begin{equation}\label{eq:evenodd}
+ H_\gamma(x)=G_0(x)+G_1(x),\qquad H_\gamma(-x)=G_0(x)-G_1(x),
+\end{equation}
+and, since $H_\theta'(z)=(DH_\theta)(z)/z$ and $D$ is invariant under $z\mapsto-z$,
+\begin{equation}\label{eq:evenoddder}
+ H_\gamma'(x)=\frac{(DG_0)(x)+(DG_1)(x)}{x},\qquad
+ H_\gamma'(-x)=\frac{(DG_1)(x)-(DG_0)(x)}{x}.
+\end{equation}
+The sign in the second formula is the only subtlety: differentiating
+$H(-z)=G_0(z)-G_1(z)$ gives $-H'(-z)=G_0'(z)-G_1'(z)$. The two blocks
+$\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$ and
+$x^{-1}\left(\begin{smallmatrix}1&1\\-1&1\end{smallmatrix}\right)$ have determinants
+$-2$ and $2x^{-2}$, so \eqref{eq:evenodd}--\eqref{eq:evenoddder} are an invertible linear
+change of variables over $\Qb$. Consequently the four numbers
+$H_\gamma(\pm x)$, $H_\gamma'(\pm x)$ are algebraically independent over $\Qb$ exactly
+when the four numbers $G_0(x),G_1(x),(DG_0)(x),(DG_1)(x)$ are, and the latter live at the
+single positive point $x$.
+
+Adjoining $\gamma$ itself is a genuinely different matter, discussed in
+Section~\ref{sec:gamma}: it requires independence over a field containing $\gamma$,
+which we obtain from a Subspace Theorem with coefficients in the field of curve periods.
+
+\subsection*{Results}
+Write $\theta=[0;a_1,a_2,\dots]$ with convergent denominators $q_k$, and consider the
+growth condition
+\begin{equation}\label{eq:A}
+                 \log q_{k+1}=o(q_k). \tag{A}
+\end{equation}
+Every $\theta$ of finite irrationality measure satisfies \eqref{eq:A}; by
+Lemma~\ref{lem:Atransfer} the condition is equivalent to
+$\log(1/\norm{j\theta})=o(j)$, where $\norm{\cdot}$ is the distance to the nearest
+integer.
+
+\begin{theorem}\label{thm:main}
+Let $\theta\in(0,1)$ be irrational and satisfy \eqref{eq:A}, and let $e\ge1$. Let
+$(z_1,s_1),\dots,(z_S,s_S)$ be distinct pairs with $z_i$ real algebraic, $0<z_i<1$, and
+$s_i\in\Z/e\Z$, and let $h_i\ge0$ be integers. Then the numbers
+\[
+            (D^rG_{s_i})(z_i),\qquad 1\le i\le S,\quad 0\le r\le h_i ,
+\]
+are algebraically independent over $\Qb$.
+\end{theorem}
+
+\begin{theorem}\label{thm:values}
+If all $h_i=0$, the conclusion of Theorem~\ref{thm:main} holds for \emph{every} irrational
+$\theta\in(0,1)$, with no growth hypothesis.
+\end{theorem}
+
+Condition \eqref{eq:A} is used at exactly one place in the proof, in
+Lemma~\ref{lem:unbounded}, to compare a later shift with the first surviving one; the
+comparison involves a factor $N^{H-r}$ with $H=\max_ih_i$, which is absent when $H=0$.
+We make this explicit in Remark~\ref{rem:whereA}.
+
+The residue decomposition converts into a statement about rational dilations of the
+slope. For $a\in\Q_{>0}$ write $\{a\theta\}$ for the fractional part and put
+$R(x)=x/(1-x)^2$.
+
+\begin{theorem}\label{thm:dilations}
+Let $\theta\in(0,1)$ be irrational and satisfy \eqref{eq:A}. Let a finite set of triples
+$(a,x,r)$ be given, with $a\in\Q_{>0}$, $x$ real algebraic in $(0,1)$ and $r\ge0$ an
+integer, the triples distinct. Then the numbers $(D^rH_{\{a\theta\}})(x)$ are
+algebraically independent over $\Qb$. The same holds for every irrational $\theta$ if all
+$r=0$.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:dilations} is an exact linear algebra reduction, stated as
+Proposition~\ref{prop:rank}, which also exhibits every relation when one allows
+intermediate data. Finally:
+
+\begin{theorem}\label{thm:gamma}
+Let $\gamma=\log2/\log3$ and $x=2/3$. Assume the Relative Subspace Theorem of
+Section~\ref{sec:input}. Then
+\[
+ \gamma,\qquad H_\gamma(x),\qquad H_\gamma(-x),\qquad
+ H_\gamma'(x),\qquad H_\gamma'(-x)
+\]
+are algebraically independent over $\Qb$.
+\end{theorem}
+
+Theorems~\ref{thm:main}, \ref{thm:values} and~\ref{thm:dilations} use only the classical
+Subspace Theorem over a number field. Theorem~\ref{thm:gamma} is the only statement in
+this paper that uses the relative input; see Section~\ref{sec:gamma}.
+
+\subsection*{What is new, and what is not}\label{sec:prior}
+For \emph{quadratic} $\theta$ Tanuma's Corollary~1.2.1 states that for a real quadratic
+irrational $\omega$ the infinite set
+$\{h_\omega^{(l)}(\alpha): l\ge0,\ \alpha\in\Qb,\ 0<|\alpha|<1\}$ is algebraically
+independent \cite[Cor.~1.2.1]{tanuma}, \cite{tanumaJNT}. Applying Fourier inversion to
+the $e$ rotations $\zeta^{t}x$, where $\zeta$ is a primitive $e$-th root of unity,
+immediately yields the residue statement \eqref{eq:Gs} over $\Qb$ for quadratic $\theta$,
+and the same device at the slope $\theta/L$ yields the rational dilation statement. Thus for
+quadratic $\theta$ the conclusions of Theorems~\ref{thm:main}--\ref{thm:dilations} over
+$\Qb$ are consequences of Tanuma's theorem, and we claim no novelty in that range.
+Theorem~\ref{thm:gamma} is a separate statement, proved under the relative input.
+The content of this paper is that the conclusions persist for non-quadratic $\theta$,
+under \eqref{eq:A} for derivatives and unconditionally for values, by an argument that
+never leaves the positive real axis.
+
+The even--odd identity itself is classical. Adamczewski and Faverjon record, for a
+positive real $\omega$ and before any reduction of the slope modulo one,
+\begin{equation}\label{eq:AF}
+ f_\omega(z)+f_\omega(-z)-2f_{2\omega}(z^2)=0 ,
+\end{equation}
+in the notation $f_\omega=H_\omega$ \cite[Rem.~1.4]{af2}. In our normalisation
+$\floor{2m\theta}=m\floor{2\theta}+\floor{m\{2\theta\}}$, so \eqref{eq:AF} reads
+$H_\theta(z)+H_\theta(-z)-2H_{\{2\theta\}}(z^2)=2\floor{2\theta}R(z^2)$, which for
+$\theta=\gamma$ and $z=2/3$ is the relation $72/25$ recorded in
+Example~\ref{ex:rank2}. We use \eqref{eq:AF} only to explain which relations exist; it
+is not an input to any proof.
+
+The results we cite for non-quadratic $\theta$ concern values rather than derivatives.
+Flicker proves that the values $H_\theta(\alpha_1),\dots,H_\theta(\alpha_m)$ are
+algebraically independent under the assumption that the numbers
+$\log|\alpha_1|,\dots,\log|\alpha_m|$ are linearly independent over
+$\Q+\lambda\Q$ for a real number $\lambda=\lambda(\theta)$, specified in his Section~5 as
+$\liminf_jq_{j+1}/q_j$ when the partial quotients are bounded
+\cite[Thm.~1 and \S5]{flicker}. Nishioka treats unbounded partial quotients, assuming that
+no ratio $\alpha_i/\alpha_j$ is a root of unity \cite{nishioka}. Masser settles the
+quadratic case completely \cite{masser}. These are statements about individual tuples of
+values, and the joint claim made here is of a different kind; it is nevertheless worth
+recording why the Fourier comparison of \eqref{eq:Gs} does not simply reduce to these two
+results when $e\ge2$. For such $e$ that comparison expresses the $G_s(x)$ through the values
+$H_\theta(\zeta^{t}x)$, where $\zeta$ is a primitive $e$-th root of unity, and those points
+share a single modulus with all ratios roots of unity. The hypothesis of Flicker therefore
+fails, because the log-moduli coincide, and the hypothesis of Nishioka fails, because the
+quotients are roots of unity.
+
+\section{The shift identity and the residue projection}\label{sec:shift}
+
+Throughout, $\theta=[0;a_1,a_2,\dots]$ has convergents $p_k/q_k$. Fix $k$ and write
+\[
+ n=q_k,\quad m=q_{k-1},\quad p=p_k,\quad p'=p_{k-1},\quad N=q_{k+1},
+\]
+\[
+ \delta=n\theta-p,\quad \sigma=\operatorname{sgn}\delta,\quad
+ \lambda_k=-\frac{m\theta-p'}{\delta}=[a_{k+1};a_{k+2},\dots]>1 .
+\]
+
+\begin{lemma}\label{lem:shift}
+For $j>0$ the quantity $\floor{(j+n)\theta}-\floor{j\theta}-p$ equals $\sigma$ exactly at
+the indices
+\[
+ j_b=n\floor{b\lambda_k}+bm=bN+n\floor{b\{\lambda_k\}},\qquad b\ge1,
+\]
+and vanishes at every other $j>0$. At $j=0$ it equals $e_0$, where $e_0=-1$ if $\delta<0$
+and $e_0=0$ otherwise. Consecutive indices satisfy $j_{b+1}-j_b\ge N$.
+\end{lemma}
+
+\begin{proof}
+Write $\varepsilon_j=\floor{j\theta+n\theta}-\floor{j\theta}-p
+=\floor{j\theta+\delta}-\floor{j\theta}$, since $n\theta=p+\delta$ and $p\in\Z$. As
+$|\delta|<1$, $\varepsilon_j\in\{0,\sigma\}$, and $\varepsilon_j\ne0$ exactly when some
+integer $l$ satisfies $-1<(j\theta-l)/\delta<0$; both endpoints are excluded because
+$\theta$ is irrational. Since $|np'-mp|=1$ the pair $(n,p),(m,p')$ is a basis of $\Z^2$,
+so write $(j,l)=a(n,p)+b(m,p')$ with $a,b\in\Z$. Then
+\[
+ j\theta-l=a(n\theta-p)+b(m\theta-p')=\delta\,(a-b\lambda_k),
+\]
+so the condition becomes $-1<a-b\lambda_k<0$. For $b=0$ this is impossible. For $b\ne0$
+it forces $a=\floor{b\lambda_k}$, because $b\lambda_k\notin\Z$. If $b<0$ then
+$a\le b\lambda_k<0$ and $bm<0$, so $j=an+bm<0$. Conversely every $b\ge1$ yields
+$a-b\lambda_k=-\{b\lambda_k\}\in(-1,0)$. This gives $j=j_b$ as stated, and the second
+expression follows from $\floor{b\lambda_k}=b\floor{\lambda_k}+\floor{b\{\lambda_k\}}$
+and $N=\floor{\lambda_k}n+m$. Finally
+$j_{b+1}-j_b=N+n(\floor{(b+1)\{\lambda_k\}}-\floor{b\{\lambda_k\}})\ge N$. At $j=0$ the
+value is $\floor{\delta}$, which is $-1$ for $\delta<0$ and $0$ otherwise.
+\end{proof}
+
+Splitting $H_\theta$ at the index $n$ and using Lemma~\ref{lem:shift},
+\begin{equation}\label{eq:base}
+ (1-z^n)H_\theta(z)=P(z)+Q(z),\qquad
+ P(z)=\sum_{j<n}\floor{j\theta}z^j+\frac{pz^n}{1-z}+e_0z^n,\quad
+ Q(z)=\sigma\sum_{b\ge1}z^{\,n+j_b}.
+\end{equation}
+
+Let $\Pi_s$ be the projection retaining the coefficients of exponents $\equiv s$ modulo
+$e$.
+
+\begin{lemma}\label{lem:project}
+With $P_s=\Pi_s\bigl(P\sum_{h=0}^{e-1}z^{hn}\bigr)$ one has
+\begin{equation}\label{eq:proj}
+ (1-z^{en})G_s=P_s+Q_s,\qquad
+ Q_s=\sigma\sum_{\substack{b\ge1,\ 1\le t\le e\\ j_b+nt\equiv s\ (\mathrm{mod}\ e)}}
+      z^{\,j_b+nt}.
+\end{equation}
+No hypothesis relating $n$ and $e$ is used.
+\end{lemma}
+
+\begin{proof}
+Multiplying \eqref{eq:base} by $\sum_{h=0}^{e-1}z^{hn}$ and telescoping gives
+$(1-z^{en})H_\theta=(P+Q)\sum_{h<e}z^{hn}$. Because $en\equiv0$ modulo $e$, multiplication
+by $1-z^{en}$ maps each residue class to itself, so $\Pi_s$ commutes with it and
+$\Pi_s[(1-z^{en})H_\theta]=(1-z^{en})G_s$. Finally
+$Q\sum_{h<e}z^{hn}=\sigma\sum_{b\ge1}\sum_{t=1}^{e}z^{j_b+nt}$ with $t=h+1$, and applying
+$\Pi_s$ retains the stated terms.
+\end{proof}
+
+The only property of $n$ used is $en\equiv0\pmod e$; in particular $n$ need not be
+invertible modulo $e$, and $\gcd(n,e)>1$ is allowed throughout.
+
+Fix the points $z_1,\dots,z_S$ and put $X_i=z_i^{\,n}$. Let $\bV$ denote the tuple of the
+numbers $(D^rG_{s_i})(z_i)$ and $\bP,\bQ$ the corresponding tuples obtained from $P_{s_i}$
+and $Q_{s_i}$.
+
+\begin{lemma}\label{lem:matrix}
+With $M$ block diagonal, the blocks being lower triangular of size $h_i+1$,
+\begin{equation}\label{eq:M}
+ M\bV=\bP+\bQ,\qquad
+ M_{i;r,t}=\mathbf 1_{r=t}-X_i^{\,e}\binom rt (en)^{\,r-t}\quad(0\le t\le r\le h_i).
+\end{equation}
+The diagonal entries are $1-X_i^e$, so $\det M=\prod_i(1-X_i^e)^{h_i+1}$. As $n\to\infty$
+one has $M\to I$ and $M^{-1}$ is bounded. Moreover the entries of $M^{-1}\bQ$ are the
+Euler derivatives of $Q_{s_i}/(1-z^{en})$, which amounts to extending the range
+$1\le t\le e$ in \eqref{eq:proj} to all $t\ge1$.
+\end{lemma}
+
+\begin{proof}
+Applying $D^r$ to $(1-z^{en})G_s$ and using $D^{j}(1-z^{en})=-(en)^jz^{en}$ for $j\ge1$,
+\[
+ D^r\bigl[(1-z^{en})G_s\bigr]
+ =D^rG_s-z^{en}\sum_{t\le r}\binom rt (en)^{r-t}D^tG_s ,
+\]
+which is \eqref{eq:M} after evaluation at $z_i$. Since $X_i^e=z_i^{en}$ decays
+geometrically while $(en)^{r-t}$ grows polynomially, every off-diagonal entry tends to
+$0$ and the diagonal tends to $1$. The last assertion follows by applying the same
+identity to $(1-z^{en})\cdot Q_s/(1-z^{en})$, and $1/(1-z^{en})=\sum_{u\ge0}z^{enu}$ shifts
+$t$ by multiples of $e$, which preserves the residue of $j_b+nt$ modulo $e$.
+\end{proof}
+
+\section{Arithmetic input}\label{sec:input}
+
+Let $K\subset\C$ be a number field containing the points $z_i$ and $\sqrt{-1}$. For the
+statements over $\Qb$ we also require $K$ to contain all coefficients of the polynomial
+relation fixed in Section~\ref{sec:relation}, chosen before any cutoff below. Let $S$ be a
+finite set of places of $K$ containing all infinite places, large enough that every $z_i$
+is an $S$-unit and every $(1-z_i^e)^{-1}$ is an $S$-integer. Let $\vin$ be the place given
+by the fixed embedding $K\subset\C$. Absolute values extend the usual ones and carry local
+weights $d_v=[K_v:\Q_v]/[K:\Q]$ over the corresponding completion of the base field. With
+maximum norms put
+\[
+ H_S(\mathbf x)=\prod_{v\in S}\norm{\mathbf x}_v^{d_v},\quad
+ H(\mathbf x)=\prod_{v}\norm{\mathbf x}_v^{d_v},\quad
+ \Pi_S(\mathbf x)=\prod_{v\in S}\prod_{j=1}^{a}|L_{j,v}(\mathbf x)|_v^{d_v},
+\]
+and write $h(y)=\log H(1,y)$.
+
+\begin{inputthm}
+Let $a\ge2$ and for each $v\in S$ let $L_{1,v},\dots,L_{a,v}$ be linearly independent linear
+forms in $a$ variables with coefficients in $K$. For every fixed
+$\epsilon>0$ the nonzero $\mathbf x\in K^a$ with
+\[
+             \Pi_S(\mathbf x)/H_S(\mathbf x)^a<H(\mathbf x)^{-a-\epsilon}
+\]
+lie in finitely many proper $K$-linear subspaces of $K^a$.
+\end{inputthm}
+
+This is the projective form of the Subspace Theorem of Schmidt and Schlickewei, in the
+shape stated by Evertse, Gy\H{o}ry, Stewart and Tijdeman \cite[\S4, (4.1), p.~122]{egst};
+see \cite[Ch.~7]{bg} for a textbook account. The projective dimension is $a-1$. This is the
+precise case used for Theorems~\ref{thm:main}--\ref{thm:dilations}: the forms have
+coefficients in $K$, which is legitimate because $K$ was chosen to contain the finitely many
+algebraic coefficients of the relation before any cutoff was fixed. The returned subspaces,
+and hence the returned linear relations, have coefficients in $K$. The relative input of the
+next paragraph is kept separate and is used only in Section~\ref{sec:gamma}.
+
+Let $\F\subset\C$ denote the \emph{field of curve periods}: the subfield generated over
+$\Qb$ by all iterated integrals $\int_\pi\omega_1\cdots\omega_r$ of algebraic one-forms
+$\omega_1,\dots,\omega_r$ along piecewise $C^1$ paths $\pi$ with algebraic endpoints on
+smooth affine curves defined over $\Qb$. We use the relative theorem only in the special
+case needed here.
+
+\begin{relthm}
+The conclusion above holds with $E=\F$, provided that at each infinite place $v$ the forms
+are taken with respect to a fixed embedding $\sigma_v\colon K\to\C$ inducing $v$, that
+coefficients from $\F$ occur only at the distinguished infinite place $\vin$, and that at
+every other place of $S$, with its fixed embedding into an algebraic closure of the
+corresponding completion, the forms are coordinate forms.
+\end{relthm}
+
+The relative statement is the content of the declaration \verb|projective_subspace| in
+OpenAI's formalisation at the pinned revision \cite{oai}; the formal verification recorded
+by Sutherland \cite{sutherland} concerns that external declaration, and nothing else. We
+use the relative theorem only in Section~\ref{sec:gamma}. None of the deductions in this
+paper has been formalised, and no external record bears on them.
+
+\begin{lemma}\label{lem:heights}
+The entries of $\bP$ lie in $K$, are $S$-integral, and satisfy $h(P_{i,r})\le A_0n$ for a
+constant $A_0$ depending only on the data fixed above. 
+\end{lemma}
+
+\begin{proof}
+Projection leaves the finite part a polynomial of degree $O_e(n)$ with integer
+coefficients of polynomial size. For the rational part $pz^n/(1-z)$ the projection selects
+one geometric progression per shift, starting at an exponent $O_e(n)$ and with denominator
+dividing $1-z^e$; the Euler derivatives raise that denominator to a bounded power. Applying
+the local bounds $\max(1,|z_i|_v)^{O_e(n)}$ termwise, with an extra polynomial factor at
+the infinite places for the number and size of the coefficients, gives the estimate.
+\end{proof}
+
+Finally, let $\bg=(g_1,\dots,g_l)$ be a basis of the multiplicative group generated by
+$z_1,\dots,z_S$ modulo torsion; since the $z_i$ are positive there is no torsion. Write
+$z_i=\bg^{v_i}$ with $v_i\in\Z^l$ and
+\[
+  L(w)=-\log \bg^{w},\qquad w\in\Z^l .
+\]
+Then $L(v_i)>0$ for every $i$, and $L$ is injective on $\Z^l$ because the generators are
+positive and multiplicatively independent. Injectivity of $L$ is used repeatedly and is
+the one place where positivity of the points is essential. Enlarging $S$, we take the
+generators to be $S$-units.
+
+\section{Isolating one slot}\label{sec:isolate}
+
+Group the points by the primitive ray carrying their exponent vectors: on a fixed ray
+write $v_i=k_iw$ with $w$ primitive and $k_i>0$. Two points on the same ray with the same
+$k_i$ coincide, so pairs $(z_i,s_i)$ on a ray with equal $k_i$ differ only in the residue.
+
+\begin{lemma}\label{lem:isolate}
+Fix a ray, a nonempty subset $T$ of the pairs on it, and let $k=\min_{i\in T}k_i$ and $s$
+be the residue of a chosen pair with $k_i=k$. Let $n,b_0$ be coprime positive integers,
+put $U=nP+b_0J$, and complete $(n,b_0)$ to a unimodular change of coordinates
+$(P,J)\mapsto(U,W)$. Put $M_0=e\cdot\operatorname{lcm}_{i\in T}k_i$. Then the congruences
+\[
+                   U\equiv ks,\qquad W\equiv k \pmod{M_0}
+\]
+are solvable, they can be met with $P$ arbitrarily large relative to $J$, and any
+$(P,J)$ satisfying them has the property that among the pairs of $T$ exactly the chosen
+one satisfies $k_i\mid P$, $k_i\mid J$ and $U/k_i\equiv s_i$ modulo $e$.
+\end{lemma}
+
+\begin{proof}
+A unimodular change of coordinates maps the sublattice $k_i\Z^2$ onto itself, so
+$k_i\mid P$ and $k_i\mid J$ hold if and only if $k_i\mid U$ and $k_i\mid W$. Each $k_i$
+divides $M_0$, so $W\equiv k$ modulo $M_0$ forces $k_i\mid k$; minimality of $k$ then
+gives $k_i=k$. Since $k\mid\operatorname{lcm}_ik_i$ we have $e\mid M_0/k$, and
+$U\equiv ks$ modulo $M_0$ yields $U/k\equiv s$ modulo $e$. Among the pairs with $k_i=k$
+the point is the same and only the residue varies, so exactly one pair survives.
+Solvability and the freedom to translate $P$ and $J$ independently by multiples of $M_0$
+follow because the coordinate change is invertible modulo $M_0$.
+\end{proof}
+
+\section{A polynomial relation and the unbounded case}\label{sec:relation}
+
+Suppose the numbers of Theorem~\ref{thm:main} are algebraically dependent over
+$E\in\{\Qb,\F\}$. List them in any order refining the derivative order at each pair, take
+the first dependent initial segment and relabel it $\bV$. Then all earlier entries are
+algebraically independent, so the kernel of evaluation at $\bV$ in $E[\bT]$ is a height
+one prime ideal of a unique factorisation domain, hence principal: it is generated by an
+irreducible $f$. Normalise one coefficient of total degree $d=\deg f$, indexed by $\nu$,
+to $1$. Every polynomial over $E$ of degree at most $d$ vanishing at $\bV$ is then a
+scalar multiple of $f$; in particular no nonzero polynomial over $E$ of smaller degree
+vanishes at $\bV$. Some lower orders may be absent from $f$; we retain them as variables,
+which keeps the differentiation formulas triangular. In the classical case we assume, as
+in Section~\ref{sec:input}, that $K$ contains the coefficients of $f$.
+
+\begin{lemma}\label{lem:unbounded}
+Theorem~\ref{thm:main} holds along any subsequence of centres with $N/n\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Put $\bA=M^{-1}\bP$. By Lemmas~\ref{lem:matrix} and~\ref{lem:heights}, together with the
+standard inequalities for heights of sums, products and inverses, its entries have height
+$O(n)$. Writing
+$d_b=\floor{b\{\lambda_k\}}$ and $S_{b,t}=bN+n(d_b+t)$, Lemmas~\ref{lem:project}
+and~\ref{lem:matrix} give
+\begin{equation}\label{eq:err}
+ V_{i,r}-A_{i,r}
+ =\sigma\!\!\sum_{\substack{b,t\ge1\\ S_{b,t}\equiv s_i\ (\mathrm{mod}\ e)}}\!\!
+    S_{b,t}^{\,r}z_i^{\,S_{b,t}}=O\bigl(N^{H}\rho^{N}\bigr),
+ \qquad H=\max_ih_i,\ \rho=\max_iz_i,
+\end{equation}
+because $j_1=N$ and $bN\le j_b\le b(N+n)$.
+
+Apply the Subspace Theorem to the vector of all monomials in $\bA$ of total degree at
+most $d$, including the constant monomial $1$, selecting only the infinite places and
+replacing the coordinate row indexed $\nu$ at $\vin$ by $f$. Since the vector contains $1$,
+its local maximum is at least one at every place, so each unchanged factor of the
+normalised product is at most one and
+$\Pi_S/H_S^a\le|f(\bA)|^{d_{\vin}}$. By \eqref{eq:err} and $f(\bV)=0$ this is at most
+$e^{-c_1N}$ for some $c_1>0$, while $\log H=O(n)$; as $N/n\to\infty$ the hypothesis of the
+theorem holds for any fixed small $\epsilon>0$. We do not assume that $\bA$ is $S$-integral.
+Hence a fixed nonzero $K$-polynomial of degree at most $d$ vanishes at $\bA$ for infinitely
+many centres, and therefore at $\bV$ by continuity. By minimality it is proportional to
+$f$, so $f\in K[\bT]$ and $f(\bA)=0$ along the subsequence.
+
+Group \eqref{eq:err} by the ray $w$, by $J=k_ib$, $P=k_i(d_b+t)$ and by $r$. On a ray the
+contribution is $\sigma\beta_w^{\,JN+nP}(JN+nP)^rc_{w,J,P,r}$ with
+$\beta_w=\bg^{w}$ and $(c_{w,J,P,r})_{i,r}=k_i^{-r}$ at the slots with $k_i\mid P,J$,
+$P/k_i>d_{J/k_i}$ and $(nP+NJ)/k_i\equiv s_i$ modulo $e$, and $0$ at all other slots; in
+particular the entry is $0$ when the order $r$ exceeds $h_i$. Call a direction $c$
+inactive when $c\cdot\nabla f\equiv0$. The inactive vectors form a linear subspace, and
+translation by any of them leaves $f$ unchanged, because the derivative of
+$t\mapsto f(\bT+tc)$ vanishes identically. The series converge absolutely, so the sum of
+all inactive contributions is a single translation of this kind and may be deleted exactly,
+before any Taylor expansion.
+
+Some direction is active, and the minimal active cost is bounded independently of the
+centre. Fix a primitive ray $w$ and an order $r$ for which
+\[
+ T=\{i: v_i=k_iw,\ h_i\ge r,\ \partial_{i,r}f\not\equiv0\}
+\]
+is nonempty, and apply Lemma~\ref{lem:isolate} to this $T$ with $b_0=N$, which is coprime to
+$n$. Choose representatives $1\le J\le M_0$ and $J<P\le J+M_0$. Since $d_b<b$ the floor
+cutoff $P/k_i>d_{J/k_i}$ is automatic for these representatives. Exactly one index of $T$
+contributes, and every other contributing slot at that order on the ray has identically zero
+partial derivative. Thus $c_{w,J,P,r}\cdot\nabla f=k_i^{-r}\partial_{i,r}f\not\equiv0$ for
+the chosen $i$. For each of the
+finitely many resulting pairs $(w,J)$, membership of a slot for $P>J$ is periodic in $P$
+with period $e\operatorname{lcm}_ik_i$, so the first active $P$ is bounded as well.
+
+Now minimise the cost $JL(w)$ over retained directions. The candidate costs form a finite
+union of positive arithmetic progressions $L(w)\Z_{>0}$, so the minimum $c$ exists, only
+finitely many $J$ occur at that cost, and injectivity of $L$ determines a unique pair
+$(w,J)$. Stabilise on one subsequence the residues, the finitely many relevant floors, the
+minimising pair $(w,J)$, the first active $P$ and the highest active order $r$ there. Put
+$S_*=JN+nP$ and divide by $\beta_w^{S_*}S_*^{\,r}$. Three estimates are kept separate. The
+lower orders at the same $P$ cost $O(1/N)$. The later $P$ at the same $J$ cost
+$O(N^{H-r}\beta_w^{\,n})$, which is $o(1)$ by \eqref{eq:A}. The higher costs are
+$O(N^He^{-(c+\eta)N})$ before division, where $\eta>0$ is the next cost gap, and after
+division they are
+\[
+ O\!\left(N^{H-r}\exp\bigl(-\eta N+nPL(w)\bigr)\right)=o(1),
+\]
+because $P$ is fixed and $n=o(N)$. The retained increment is $O(\beta_w^{S_*}S_*^{\,r})$, so
+its quadratic Taylor remainder is negligible as well. Therefore
+\[
+ 0=f(\bV)-f(\bA)=\sigma\beta_w^{S_*}S_*^{\,r}\bigl(c_{w,J,P,r}\cdot\nabla f(\bV)+o(1)\bigr),
+\]
+and the pairing is nonzero because $c\cdot\nabla f$ is a nonzero polynomial of degree less
+than $d$. This contradiction proves the lemma.
+\end{proof}
+
+\begin{remark}\label{rem:whereA}
+Condition \eqref{eq:A} is used only in the comparison
+$N^{H-r}\beta_w^{\,n}=o(1)$. When $H=0$ one has $r=0$ and the factor $\beta_w^{\,n}$ tends
+to $0$ unconditionally, so no growth hypothesis is required. This is the sole difference
+between Theorems~\ref{thm:main} and~\ref{thm:values} in the unbounded case; the bounded
+case below assumes bounded digits and never invokes \eqref{eq:A}.
+\end{remark}
+
+\section{Bounded digits: coordinates and a finite list}\label{sec:bounded}
+
+Assume now $a_k\le A_*$ for all $k$, so $\lambda_k<A_*+1$. Use Laurent variables
+$\bX,\bY$ and set $X_i=\bX^{v_i}$, $Y_i=\bY^{v_i}$, $W_a=\bX^{a'}\bY^{a''}$ for
+$a=(a',a'')\in\Z^{2l}$, with the numerical specialisation $(\bX,\bY)=(\bg^{n},\bg^{m})$.
+A \emph{label} records the sign $\sigma$, the residues of $(n,m)$ modulo $e$, and the
+finitely many retained floors; for a fixed truncation there are finitely many labels.
+Introduce formal parameters $u,v$ for $n,m$, replace $n$ by $u$ in $M$, and truncate $\bQ$
+after $b=J$:
+\[
+ Q^{[J]}_{i,r}=\sigma\sum_{b=1}^{J}\ \sum_{\substack{1\le t\le e\\
+   n(\floor{b\lambda_k}+t)+mb\equiv s_i\ (\mathrm{mod}\ e)}}
+   \bigl(u(\floor{b\lambda_k}+t)+vb\bigr)^{r}X_i^{\floor{b\lambda_k}+t}Y_i^{b}.
+\]
+With $\Delta=\prod_i(1-X_i^e)^{h_i+1}$ put $F_k=\Delta^{d}f\bigl(M^{-1}(\bP+Q^{[J]})\bigr)$.
+At the numerical values $|F_k|\ll_Jn^{H}\rho^{(J+1)n}$ by \eqref{eq:M} and summation of the
+geometric tail with polynomial weights. In the expansion the degree in $\bP$ is at most
+$d$, and the degree in $(u,v)$ is at most $b_0=dH$: indeed in a block the $(r,t)$ entry of
+$\Delta M^{-1}$ is homogeneous of degree $r-t$ in $u$ by triangular inversion, and
+multiplying by the order $t$ component gives parameter degree at most $r\le H$.
+
+Let $\mathcal I$ index the monomials of degree at most $d$ in $\bP$, and $\mathcal B$ the
+monomials of degree at most $b_0$ in $(u,v)$. Choose the first cutoff $J$ using the full
+list $\mathcal B$:
+\begin{equation}\label{eq:J}
+ (J+1)d_{\vin}\log(1/\rho)>2|\mathcal B|A_0\sum_{t\in\mathcal I}|t|_1 .
+\end{equation}
+Let $A$ bound the maximum norm of the $W$-indices occurring in $F_k$, and choose a box
+$\norm{a}_\infty\le B$ in $\Z^{2l}$ whose cardinality $N_B$ at most doubles when the box
+is enlarged by $A$.
+
+For a fixed label on a given infinite set of centres, choose a basis $\mathcal B'\subseteq
+\mathcal B$ of the $K$-span of the restrictions of the polynomial functions of $(n,m)$ to
+that set, with $1\in\mathcal B'$, and expand $F_k$ in that basis. Use the coordinates
+$W_a\,b(n,m)\,\bP^{t}$ for $a$ in the enlarged box, $b\in\mathcal B'$ and $t\in\mathcal I$,
+and at $\vin$ replace each row indexed $(a,1,\nu)$ with $a$ in the inner box by $W_aF_k$.
+The coefficient of $\bP^{\nu}$ in $F_k$ at zero $\bX$, that is in the constant term before
+the Laurent substitution, equals $1$, since there $M=I$ and $Q^{[J]}=0$; every other
+contribution carries a nonconstant monomial in the $X_i$ and so strictly increases
+$L(a')$. Ordering rows by $L(a')$ therefore makes the changed minor triangular with unit
+diagonal, and the forms are linearly independent.
+
+The coordinate vector contains $1$ and is $S$-integral, so its local maximum outside $S$ is
+one and $H_S=H$. At the changed rows we bound the remaining $\bP^{\nu}$ factors by positive
+local logarithms rather than dividing by a coordinate, which avoids any vanishing
+denominator. Every monomial $W_a$ cancels in the product over all places, including in the
+changed rows, by the product formula and the $S$-unit property of the generators. The
+factors $b(n,m)$ contribute $O(\log n)$ each to the logarithmic height. Using
+Lemma~\ref{lem:heights} we obtain, whenever the product is nonzero,
+\[
+ \log\Pi_S\le nN_B\Bigl(2|\mathcal B|A_0\sum_{t\in\mathcal I}|t|_1
+  -(J+1)d_{\vin}\log(1/\rho)\Bigr)+O(\log n),
+\]
+which is negative and linear in $n$ by \eqref{eq:J}, while $\log H=O(n)$. Fixing the
+dimension first and then choosing $\epsilon>0$ small, the Subspace Theorem applies. There
+are finitely many labels and finitely many exceptional subspaces, and selecting one nonzero
+$K$-linear equation for each gives finitely many polynomials
+\begin{equation}\label{eq:R}
+ R(u,v,\bX,\bY,\bP)=\sum_{a,t}W_a\,p_{a,t}(u,v)\,\bP^{t},
+ \qquad p_{a,t}\in\operatorname{span}_K\mathcal B',\quad |t|_1\le d,
+\end{equation}
+such that at every sufficiently large centre at least one of them evaluates to zero.
+
+If an assigned $R$ becomes identically zero in $(\bX,\bY,\bP)$ after the substitution
+$u=n$, $v=m$, then all its coefficient functions vanish at that centre. Restrict attention
+to the subset of centres where this happens. By independence of $\mathcal B'$ at least one
+coefficient is a nonzero function on the parent set, so the dimension of the restricted
+span drops strictly. Repeat the construction on each such infinite subset; the bound
+\eqref{eq:J} used the full $\mathcal B$ and therefore remains valid. The branching is
+finite and terminates. After discarding finitely many centres, every remaining centre
+carries an assigned relation from one fixed finite list for which $R(n,m,\cdot)$ is a
+nonzero polynomial.
+
+\section{Bounded digits: no formal identity}\label{sec:formal}
+
+Fix an irrational $\lambda>1$, a sign, and coprime positive integers $u=n$, $v=m$ with the
+prescribed residues, such that $R(n,m,\cdot)\ne0$. Let $\bQ^{\infty}$ be the series above
+with all $b\ge1$ and $\lambda$ in place of $\lambda_k$, and $\bC=M^{-1}\bQ^{\infty}$, so
+that
+\[
+ C_{i,r}=\sigma\!\!\sum_{\substack{b,t\ge1\\ n(\floor{b\lambda}+t)+mb\equiv s_i\
+ (\mathrm{mod}\ e)}}\!\!
+ \bigl(n(\floor{b\lambda}+t)+mb\bigr)^{r}X_i^{\floor{b\lambda}+t}Y_i^{b}.
+\]
+We work in the ring of Laurent series with finitely many terms below each bound for the
+weight $L(a')+\tau L(a'')$, $\tau>0$; the weights of $X_i$ and $Y_i$ are positive, so all
+products and geometric expansions are legitimate, and refining the weight by a lexicographic
+order shows the ring is a domain.
+
+\begin{lemma}\label{lem:formal}
+$R\bigl(n,m,\bX,\bY,M(\bV-\bC)\bigr)$ is a nonzero formal series.
+\end{lemma}
+
+\begin{proof}
+Suppose it vanishes. Replacing $\bV$ by an indeterminate $\bT$, every Laurent coefficient
+is a polynomial over $K$ of degree at most $d$ vanishing at $\bV$, hence a scalar multiple
+of $f$ by Section~\ref{sec:relation}; so the series equals $Bf(\bT)$ for a series $B$. It
+is nonzero because the affine substitution $\bT\mapsto M(\bT-\bC)$ is invertible over the
+field of fractions and $R\ne0$. The coefficient of $\bT^{\nu}$ receives contributions only
+from top-degree terms, where the translation does not act, so $B$ is a nonzero Laurent
+\emph{polynomial}; this includes the case $d=1$.
+
+Substitute $\bT=\bU+\bC$. The left side becomes $R(n,m,\bX,\bY,M\bU)$, a finite Laurent
+polynomial. On the right the part of degree $d-1$ in $\bU$ is
+$B\bigl(f_{d-1}(\bU)+\nabla f_d(\bU)\cdot\bC\bigr)$. Choose a monomial of $\nabla f_d$ whose
+coefficient vector $c$ is nonzero; then $B\sum_{i,r}c_{i,r}C_{i,r}$ is finite. Put
+$D_0=\prod_i(1-X_i^e)^{h_i+1}$ and $L_0=D_0\sum c_{i,r}C_{i,r}$. For each $b$ the
+coefficient of $X_i^{\floor{b\lambda}+t}$ is a polynomial in $t$ of degree at most $h_i$ on
+each class modulo $e$, so multiplication by $(1-X_i^e)^{h_i+1}$, an $(h_i+1)$-fold finite
+difference of step $e$, annihilates all but the first $e(h_i+1)$ shifts. Hence the support
+of $L_0$ satisfies $\norm{a'-\lambda a''}_\infty\le C_0$ for some $C_0$; the finitely many
+outer shifts only change $C_0$.
+
+We claim $L_0$ is finite. Choose $w$ so that the functional $a\mapsto w\cdot(a'-\lambda a'')$
+separates the finite support of $B$, which is possible by irrationality of $\lambda$; it is
+bounded on the strip. If $B$ is a monomial the claim is immediate. Otherwise let its
+maximal term have gap $\eta>0$ to the others, and suppose $L_0$ had infinite support. Let
+$U$ be the infimum over finite deletions of the suprema of the functional on that support.
+Infinitely many terms exceed $U-\eta/3$; cancelling the product of such a term with the
+maximal term of $B$ requires another term of $L_0$ above $U+2\eta/3$, of which there are
+only finitely many, and each can cancel only finitely many products. Hence $BL_0$ would have
+infinite support, contradicting its finiteness.
+
+Since $D_0$ involves only $\bX$ it acts injectively on each $\bY$-slice, so
+$\sum c_{i,r}C_{i,r}$ has only finitely many $\bY$-indices. Choose a ray meeting the support
+of $c$, write $v_i=k_iw$, and set $C_i(y)=\sum_rc_{i,r}y^{r}$. For every sufficiently large
+$J$ and every $P>\lambda J$ the coefficient at $(Pw,Jw)$ gives, with $U=nP+mJ$,
+\[
+ \sum_{\substack{i\ \text{on the ray},\ k_i\mid P,\ k_i\mid J\\ U/k_i\equiv s_i\
+ (\mathrm{mod}\ e)}} C_i(U/k_i)=0 ,
+\]
+since $b=J/k_i$ and $t=P/k_i-\floor{b\lambda}>0$ exactly on these slots. Apply
+Lemma~\ref{lem:isolate} with $b_0=m$, which is coprime to $n$, to the smallest $k_i$ on the
+ray with $C_i\ne0$ and one of its residues; take $J$ large in the resulting class and then
+infinitely many $P>\lambda J$ in its class. Only the selected polynomial contributes, at
+infinitely many distinct arguments, so it vanishes identically, contradicting the choice of
+$c$.
+\end{proof}
+
+\section{Bounded digits: limiting weights and the contradiction}\label{sec:limits}
+
+Consider the two-sided digit strings obtained as limits about centres tending to infinity,
+with $a_k$ at position zero. This set is nonempty and compact and is invariant under both
+shifts; choose a minimal nonempty compact invariant subset $\Omega$. For $x\in\Omega$ put
+$\tau=[0;x_0,x_{-1},\dots]$ and $\lambda=[x_1;x_2,\dots]$; both are irrational, and for
+centres matching ever longer central blocks of $x$ one has $m/n\to\tau$ and
+$\lambda_k\to\lambda$.
+
+\begin{lemma}\label{lem:tau}
+One may choose $x\in\Omega$ so that
+\begin{equation}\label{eq:5}
+  L(a')+\tau L(a'')=0\ \Longrightarrow\ L(a')=L(a'')=0 .
+\end{equation}
+Consequently distinct exponent pairs have distinct weights, with no uniform gap required.
+\end{lemma}
+
+\begin{proof}
+If $\Omega$ is infinite, the set of pasts is uncountable. Otherwise it is countable, and
+$\Omega$ is covered by countably many closed fibres of the past map; by Baire one of them
+has interior, and by minimality a dense orbit visits that interior twice, giving two times
+with the same past and hence a periodic left tail. Shifting far into that tail produces a
+periodic point of $\Omega$, so $\Omega$ is finite, a contradiction. Hence the pasts are
+uncountable, while the relations \eqref{eq:5} forbid only countably many values
+$\tau=-L(a')/L(a'')$; choose $\tau$ transcendental over the countable field generated by
+$K$, the entries of $\bV$ and the numbers $L(e_1),\dots,L(e_l)$.
+
+If $\Omega$ is finite then $x$ is periodic and $\tau$ is a quadratic irrational. A failure
+of \eqref{eq:5} with $L(a'')\ne0$ gives $|\bg^{a''}|^{\tau}=|\bg^{a'}|^{-1}$, an algebraic
+number, contradicting the Gelfond--Schneider theorem since $|\bg^{a''}|$ is algebraic,
+positive and different from $1$. Hence $L(a'')=0$ and then $L(a')=0$. In both cases
+injectivity of $L$ turns \eqref{eq:5} into distinctness of weights.
+\end{proof}
+
+Fix such an $x$. For each $R$ and label substitute $M\bV-\bQ^{\infty}$ at the limiting
+$\lambda$, keeping $u,v$ free and the residues fixed in the indicators; the coefficients are
+polynomials over $K(\bV)$ of degree at most $D_1$, where one may take $D_1=2dH$. Order the
+Laurent indices by weight and retain an index whenever its coefficient increases the complex
+span of its predecessors; only finitely many are retained. By Lemma~\ref{lem:formal} the
+first nonzero specialised coefficient exists at each actual coprime centre, and it must be
+retained, since otherwise it would lie in the span of its predecessors and vanish with them.
+
+Only after this list is fixed do we choose the second truncation $b\le J_1\ge J$. With
+$C_R$ bounding $|L(a')|+|L(a'')|$ over the outer shifts and $W_*$ the largest retained
+weight, require
+\[
+ J_1\log(1/\rho)-C_R>W_*+2 .
+\]
+The span argument above locates the first nonzero coefficient; it does not assert that the
+later nonretained coefficients vanish, so the comparison must be made over the whole finite
+truncation. For every relation and label, expand the substitution with $b\le J_1$ at the
+limiting tail, keeping the polynomial parameters free and collecting equal Laurent
+monomials, and let $\mathcal A$ be the finite union of all resulting supports together with
+the retained indices. Any term containing an omitted index has limiting weight greater than
+$W_*+2$, so truncation leaves unchanged every coefficient of weight at most $W_*$, and the
+omitted part contributes $O(n^{C}e^{C_Rn}\rho^{J_1n})$ numerically. By \eqref{eq:5} distinct
+indices in $\mathcal A$ have distinct limiting weights. A sufficiently long central word
+fixes every floor through $J_1$, keeps the retained weights within one unit of their limits,
+and preserves the order and at least half of every positive gap on $\mathcal A$ when $m/n$
+replaces $\tau$; if there is only one index the gap requirement is empty.
+
+At an actual centre the first surviving coefficient belongs to the retained list, all
+earlier coefficients vanishing upon specialisation. Divide \eqref{eq:R} by the corresponding
+monomial. Each later term of the finite expansion is then bounded by a fixed polynomial in
+$n$ times $e^{-\delta_0n}$ for some $\delta_0>0$ independent of the centre, by the gaps just
+fixed, and the divided omitted tail is $O(n^{C}e^{-n})$ by the choice of $J_1$. No lower
+bound on the first nonzero coefficient is used. Absorbing the polynomial factors and
+reducing the exponent, we obtain one of finitely many polynomials $p$ with
+\begin{equation}\label{eq:6}
+            0<|p(n,m)|\le e^{-\delta n},\qquad \delta>0 .
+\end{equation}
+We emphasise the strict left inequality: $p$ is nonzero \emph{at the evaluated centre}.
+
+\begin{lemma}\label{lem:infinite}
+If $\Omega$ is infinite, \eqref{eq:6} is impossible.
+\end{lemma}
+
+\begin{proof}
+Pass to centres approaching the chosen limit and to a fixed $p$. Its highest homogeneous
+part evaluated at $(1,\tau)$ is nonzero because $\tau$ was chosen transcendental over the
+field containing the coefficients of $p$. Dividing $p(n,m)$ by $n^{\deg p}$ gives a nonzero
+limit, contradicting \eqref{eq:6}.
+\end{proof}
+
+\begin{lemma}\label{lem:periodic}
+If $\Omega$ is finite, \eqref{eq:6} is impossible.
+\end{lemma}
+
+\begin{proof}
+Let $P$ be the period. At centres separated by $2P$ steps inside a matching periodic block
+the column $q=(n,m)^{\mathsf T}$ advances by one fixed matrix $A$, a product of $2P$ digit
+matrices $\left(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\right)$. Thus $A$ has positive
+integer entries, determinant $1$ and trace greater than $2$, with eigenvalues
+$\mu>1$ and $\mu^{-1}$ conjugate quadratic irrationals. Taking $2P$ rather than $P$ steps is
+a uniform way to obtain determinant $1$; for the all-ones word a single digit step reverses
+the sign of $n^2-nm-m^2$.
+
+Let $\alpha$ be a left eigenform for $\mu$ with coefficients in the ring of integers of
+$\Q(\mu)$ and let $\beta$ be its quadratic conjugate. The norm $I(q)=\alpha(q)\beta(q)$ is a rational integer, and it is nonzero for
+$q\ne0$ because a rational vector in the kernel of $\alpha$ would also lie in the kernel of
+$\beta$. Hence $|I(q)|\ge1$, and since $|\alpha(q)|,|\beta(q)|=O(n)$ for $0<m\le n$, both are
+$\gg n^{-1}$.
+
+If the finite list has $s_0$ members, choose $1+2D_1s_0$ centres spaced by $2P$ inside one
+finite block containing all required neighbourhoods; that block recurs arbitrarily late. In
+each copy some $p$ occurs at least $2D_1+1$ times; pass to a subsequence with that $p$ and
+those offsets fixed, so the pairs are $A^{j}q$ at distinct fixed $j$. Expanding $p$ in the
+coordinates $\alpha,\beta$ and grouping monomials by the difference of exponents gives fixed
+polynomials $P_\bullet$ with
+\[
+ p(A^{j}q)=\sum_{\iota=-D_1}^{D_1}\mu^{\iota j}
+   \alpha(q)^{\iota_+}\beta(q)^{\iota_-}P_\iota\bigl(I(q)\bigr),
+ \qquad \iota_\pm=\max(\pm\iota,0),
+\]
+since $\alpha(A^jq)=\mu^j\alpha(q)$, $\beta(A^jq)=\mu^{-j}\beta(q)$ and $I$ is invariant. The
+matrix $(\mu^{\iota j})$ is invertible by Vandermonde after row scaling, because $\mu>1$
+makes the $\mu^{j}$ distinct. By \eqref{eq:6} at the selected offsets every grouped
+coefficient is exponentially small in $n$. At least one is nonzero, because the values
+$p(A^jq)$ are nonzero by the strict left inequality in \eqref{eq:6}. A fixed nonzero
+polynomial has its nonzero values at rational integers bounded away from $0$, by growth at
+infinity and finiteness of its zero set, so that coefficient is $\gg n^{-D_1}$. This
+contradicts exponential smallness.
+\end{proof}
+
+\begin{remark}\label{rem:conic}
+The last proof never requires polynomial evaluation to be injective on the orbit. This
+matters: for the all-ones word $I(q)=n^2-nm-m^2$ takes the value $-1$ on one parity class of
+Fibonacci pairs and $+1$ on the other, so a polynomial such as $I-1$ vanishes identically
+along a parity class. What the argument uses is only that the selected $p$ is nonzero at the
+centres actually evaluated, which is exactly the strict inequality in \eqref{eq:6}.
+\end{remark}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:values}]
+If the digits are unbounded, choose a subsequence with $N/n\to\infty$ and apply
+Lemma~\ref{lem:unbounded}. If they are bounded, Sections~\ref{sec:bounded},
+\ref{sec:formal} and~\ref{sec:limits} produce \eqref{eq:6}, which
+Lemmas~\ref{lem:infinite} and~\ref{lem:periodic} exclude. The two cases are exhaustive. For
+Theorem~\ref{thm:values} note that \eqref{eq:A} was used only in
+Lemma~\ref{lem:unbounded} through the factor $N^{H-r}$, which is absent when $H=0$; see
+Remark~\ref{rem:whereA}.
+\end{proof}
+
+\section{Rational dilations}\label{sec:dilations}
+
+\begin{lemma}\label{lem:Atransfer}
+Condition \eqref{eq:A} is equivalent to $\log(1/\norm{j\theta})=o(j)$, and it passes to
+$\theta/L$ for every positive integer $L$.
+\end{lemma}
+
+\begin{proof}
+For $q_k\le j<q_{k+1}$ best approximation gives $\norm{j\theta}\ge\norm{q_k\theta}$ and
+$(2q_{k+1})^{-1}<\norm{q_k\theta}<q_{k+1}^{-1}$. Hence
+$\log(1/\norm{j\theta})\le\log(2q_{k+1})$ with $j\ge q_k$, so \eqref{eq:A} implies
+$\log(1/\norm{j\theta})=o(j)$; taking $j=q_k$ gives the converse. If $c$ is the integer
+nearest to $j\theta/L$ then $|j\theta-Lc|=L\norm{j\theta/L}$, so
+$\norm{j\theta}\le L\norm{j\theta/L}$ and $\log(1/\norm{j\theta/L})\le\log L+
+\log(1/\norm{j\theta})=o(j)$.
+\end{proof}
+
+Fix a finite selection of distinct triples $(a,x,r)$ and an integer $L\ge1$ clearing all
+denominators of the multipliers $a$. Put $m=aL\in\Z_{>0}$, $\rho=x^{1/m}$ taken positive,
+and let $e=\operatorname{lcm}$ of the occurring $m$. Apply the theorems at the single slope
+$\alpha=\theta/L$, which is irrational and inherits \eqref{eq:A} by
+Lemma~\ref{lem:Atransfer}.
+
+\begin{proposition}\label{prop:rank}
+With $R(x)=x/(1-x)^2$ one has
+\begin{equation}\label{eq:7}
+ (D^{r}H_{\{a\theta\}})(x)+\floor{a\theta}(D^{r}R)(x)
+   =m^{-r}\!\!\sum_{\substack{0\le s<e\\ m\mid s}}\!\!(D^{r}G_s)(\rho),
+\end{equation}
+the $G_s$ being formed with the slope $\alpha$ and modulus $e$. Grouping the rows of the
+selection by the pair $(\rho,r)$, the rows are linearly independent over $\Q$.
+\end{proposition}
+
+\begin{proof}
+Because $m\mid e$, the condition $m\mid(j\bmod e)$ is equivalent to $m\mid j$, so the
+residue classes indicated partition the multiples of $m$ and
+$\sum_{m\mid s}G_s(\rho)=\sum_{k\ge0}\floor{mk\alpha}\rho^{mk}
+=\sum_{k\ge0}\floor{ka\theta}x^{k}$, using $m\alpha=a\theta$ and $\rho^m=x$. Now
+$\floor{ka\theta}=k\floor{a\theta}+\floor{k\{a\theta\}}$ gives the case $r=0$. For general
+$r$ the Euler weight at $j=mk$ is $(mk)^{r}=m^{r}k^{r}$, which produces the factor
+$m^{-r}$.
+
+For independence, fix $(\rho,r)$. Within that group the value of $m$ determines
+$x=\rho^{m}$ and hence the row, so distinct rows have distinct $m$. The row for $m$ is
+supported on the columns $s$ with $m\mid s$. Given a nontrivial relation, let $m$ be the
+smallest index with nonzero coefficient and consider the column $s\equiv m$. A row $m'$
+contains it only if $m'\mid m$; minimality forces $m'=m$, so only one row contributes and
+its coefficient vanishes, a contradiction. If the smallest such $m$ equals $e$ then every
+$m'$ with nonzero coefficient divides $e$ and is at least $e$, hence equals $e$, and the
+relation has a single term, which is again impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dilations}]
+The columns on the right of \eqref{eq:7} are indexed by triples $(\rho,s,r)$. Group the
+columns with equal $(\rho,s)$, include every order through the maximum occurring in that
+group, and apply Theorem~\ref{thm:main} once at the slope $\alpha$ to the resulting distinct
+pairs; the numbers so obtained are algebraically independent over $\Qb$, and we then pass to
+the required subset. If every $r$ equals $0$ use Theorem~\ref{thm:values} instead, which
+needs no growth hypothesis, so that Lemma~\ref{lem:Atransfer} is not required. By Proposition~\ref{prop:rank} the rows are
+independent, so completing them to an invertible linear change of the column variables shows
+that the left sides of \eqref{eq:7} are algebraically independent; subtracting the algebraic
+offsets $\floor{a\theta}(D^rR)(x)$ changes nothing.
+\end{proof}
+
+\begin{remark}\label{rem:rank}
+Proposition~\ref{prop:rank} computes more than independence, for the rows of \eqref{eq:7}.
+Take any finite collection of such rows, repetitions allowed, and let $B$ be the matrix on
+the distinct column variables $(D^rG_s)(\rho)$, the rows being scaled by $m^{-r}$. Writing
+the selected values as $Y=BX-c$, where $c$ is the vector of algebraic offsets in
+\eqref{eq:7}, their transcendence degree over $\Qb$ is $\operatorname{rank}B$, and the ideal
+of polynomial relations among them is generated by the affine linear equations
+$\ell^{\mathsf T}(Y+c)=0$ for a basis $\ell$ of $\ker B^{\mathsf T}$. Indeed a row basis
+extends to an invertible linear transformation of the independent column variables, and
+eliminating the remaining rows by these equations leaves independent coordinates.
+\end{remark}
+
+\begin{remark}\label{rem:ordinary}
+Theorems~\ref{thm:main} and~\ref{thm:dilations} are stated for Euler derivatives. To pass to
+ordinary derivatives one must first adjoin every lower order at each point and then take the
+desired subset, because the change of basis is triangular with diagonal $z_i^{r}$. The
+caution is not vacuous. Take $\theta=\gamma$, $x=2/3$, $z=x^2$ and $G=H_{\{2\gamma\}}$.
+Applying $D_x^2$ to \eqref{eq:AF} with the reduced slope gives the Euler relation
+\[
+ (D^2H_\gamma)(x)+(D^2H_\gamma)(-x)=8(D^2G)(z)+8(D^2R)(z),
+\]
+whereas differentiating twice in the ordinary sense gives
+\[
+ H_\gamma''(x)+H_\gamma''(-x)-8zG''(z)-4G'(z)=8zR''(z)+4R'(z)=\tfrac{135108}{625},
+\]
+an identity involving the lower order $G'$. That identity alone does not exclude a further
+relation among the three second ordinary derivatives, so we argue directly. By
+Theorem~\ref{thm:main} with $e=2$ at the single point $x$, and the triangular change of
+derivative basis, the numbers $G_0''(x)$, $G_1''(x)$, $G_0'(x)$ are algebraically
+independent over $\Qb$. Since $G_0(x)=G(z)+R(z)$,
+\[
+ H_\gamma''(\pm x)=G_0''(x)\pm G_1''(x),\qquad
+ G''(z)=\frac{G_0''(x)-G_0'(x)/x}{4z}-R''(z),
+\]
+which is an invertible affine transformation over $\Qb$. Hence $H_\gamma''(x)$,
+$H_\gamma''(-x)$ and $G''(z)$ are algebraically independent.
+\end{remark}
+
+\begin{example}\label{ex:rank2}
+At $\theta=\gamma$ and $x=2/3$, with $\{2\gamma\}=2\gamma-1$ and $\floor{2\gamma}=1$,
+\eqref{eq:AF} reads
+\[
+ H_\gamma(2/3)+H_\gamma(-2/3)-2H_{2\gamma-1}(4/9)=2R(4/9)=\tfrac{72}{25}.
+\]
+The rank and the pairwise assertions are seen directly in the basis $(G_0(x),G_1(x))$, which
+is algebraically independent by Theorem~\ref{thm:main}. Adding $R(x^2)$ to the third entry
+turns it into $G_0(x)$, and the three rows become
+\[
+ (1,1),\qquad (1,-1),\qquad (1,0).
+\]
+Each two-row minor is $-2$, $-1$ or $1$, hence nonzero. So the three values have
+transcendence degree $2$ while any two of them are algebraically independent, and the signed
+row is what makes the third entry independent of either one of the others.
+\end{example}
+
+\section{The slope as an extra coordinate}\label{sec:gamma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gamma}]
+Let $\gamma=\log2/\log3$. It is irrational by unique factorisation, since $2^{q}=3^{p}$ has
+no solution in positive integers. It is not algebraic: an algebraic irrational $\gamma$ would
+make $3^{\gamma}=2$ transcendental by the Gelfond--Schneider theorem. By Bugeaud's effective
+irrationality measure for quotients of logarithms of rational numbers \cite[Thm.~1.1]{bugeaud}
+the number $\gamma$ has finite irrationality measure, hence satisfies \eqref{eq:A} by
+Lemma~\ref{lem:Atransfer}; no numerical value of any partial quotient is needed. Finally
+$\gamma\in\F$: integrating $dt/t$ from $1$ to $2$ and from $1$ to $3$ on the multiplicative
+group exhibits $\log 2$ and $\log3$ as curve periods, and $\F$ is a field.
+
+Run the proof of Theorem~\ref{thm:main} with $E=\F$ and the Relative Subspace Theorem in
+place of the classical one, at the slope $\gamma$, modulus $e=2$, the single point $x=2/3$,
+both residues and $h_i=1$. Only the forms at $\vin$ carry coefficients outside $K$; all
+other rows are coordinate forms with algebraic coefficients, as required. We conclude that
+$G_0(x),G_1(x),(DG_0)(x),(DG_1)(x)$ are algebraically independent over $\F$, hence over
+$\Qb(\gamma)\subseteq\F$.
+
+Suppose now that $\Phi$ is a nonzero polynomial over $\Qb$ in five variables vanishing at
+$\gamma,H_\gamma(x),H_\gamma(-x),H_\gamma'(x),H_\gamma'(-x)$. Write
+$\Phi=\sum_{\iota}T_0^{\iota}\Phi_\iota(T_1,\dots,T_4)$. Specialising $T_0=\gamma$ gives the
+polynomial $\sum_\iota\gamma^{\iota}\Phi_\iota$ over $\F$, whose coefficients are
+$\Qb$-linear combinations $\sum_\iota\gamma^{\iota}c_\iota$; these vanish only if all
+$c_\iota=0$, because $\gamma$ is transcendental over $\Qb$. Hence the specialised polynomial
+is nonzero over $\F$ and vanishes at $H_\gamma(\pm x),H_\gamma'(\pm x)$. By
+\eqref{eq:evenodd}--\eqref{eq:evenoddder} these four numbers are an invertible $\Qb$-linear
+image of $G_0(x),G_1(x),(DG_0)(x),(DG_1)(x)$, contradicting their independence over $\F$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:gamma} is the only place where the relative input is used. Without it the
+same argument gives the four numbers $H_\gamma(\pm2/3)$, $H_\gamma'(\pm2/3)$ algebraically
+independent over $\Qb$, using the classical Subspace Theorem alone.
+\end{remark}
+
+\subsection*{Scope}
+The derivative assertions are made under \eqref{eq:A}. Theorem~\ref{thm:values} and the
+values-only part of Theorem~\ref{thm:dilations} hold for every irrational slope in $(0,1)$.
+
+\subsection*{Reproducibility and AI assistance}
+The script \texttt{check\_residue.py} checks finite instances of
+Lemmas~\ref{lem:shift}, \ref{lem:project} and~\ref{lem:isolate} in exact arithmetic,
+including the necessity of the correction $e_0$ at the index zero and cases with
+$\gcd(n,e)>1$; the limiting arguments are given in the proofs above and are not tested
+numerically. ChatGPT assisted with the mathematical development, computation and writing.
+Claude carried out repeated adversarial checks of the argument over several passes, which
+shared context and were therefore not mutually independent, reconstructed the proofs of
+Sections~\ref{sec:shift}--\ref{sec:limits} from the statements, verified in exact arithmetic
+the identities of Section~\ref{sec:dilations} and of Remarks~\ref{rem:conic}
+and~\ref{rem:ordinary} together with the two rational constants $72/25$ and $135108/625$,
+confirmed the bibliographic data of the cited items and read the statements used from
+\cite{af2,tanuma,flicker} in their primary texts, and prepared this manuscript. The proofs
+of the external results quoted in Section~\ref{sec:input} were not checked. These checks are
+neither peer review nor formal verification.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+
+\bibitem{af2} B. Adamczewski and C. Faverjon, \href{https://arxiv.org/abs/1809.04826}{\emph{Mahler's method in several variables II: Applications to base change problems and finite automata}}, preprint, arXiv:1809.04826, 2018, Remark~1.4.
+
+\bibitem{bg} E. Bombieri and W. Gubler, \href{https://doi.org/10.1017/CBO9780511542879}{\emph{Heights in Diophantine Geometry}}, New Math. Monogr. 4, Cambridge Univ. Press, 2006, Chapter~7.
+
+\bibitem{bugeaud} Y. Bugeaud, \href{https://doi.org/10.46298/hrj.2015.1359}{\emph{Effective irrationality measures for quotients of logarithms of rational numbers}}, Hardy--Ramanujan J. \textbf{38} (2015), 45--48, Theorem~1.1; \href{https://irma.math.unistra.fr/~bugeaud/travaux/IrrMeasLogRat1.pdf}{author's text}.
+
+\bibitem{flicker} Y. Z. Flicker, \href{https://doi.org/10.1017/S144678870001209X}{\emph{Algebraic independence by a method of Mahler}}, J. Austral. Math. Soc. Ser. A \textbf{27} (1979), 173--188, Theorem~1 and \S5.
+
+\bibitem{lvdp} J. H. Loxton and A. J. van der Poorten, \href{https://doi.org/10.1017/S0004972700022978}{\emph{Arithmetic properties of certain functions in several variables III}}, Bull. Austral. Math. Soc. \textbf{16} (1977), 15--47.
+
+\bibitem{masser} D. W. Masser, \href{https://doi.org/10.1093/qjmath/50.198.207}{\emph{Algebraic independence properties of the Hecke--Mahler series}}, Q. J. Math. \textbf{50} (1999), 207--230.
+
+\bibitem{nishioka} Ku. Nishioka, \href{https://doi.org/10.1007/BF01198567}{\emph{Evertse theorem in algebraic independence}}, Arch. Math. \textbf{53} (1989), 159--170.
+
+\bibitem{oai} OpenAI, \emph{Curve periods: approximation and the subspace theorem}, Lean formalisation, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean\#L149-L182}{declaration \texttt{projective\_subspace}}, file \texttt{ApproximationAndSubspace.lean}, revision \texttt{0a7d702ba75d}; unrefereed.
+
+\bibitem{egst} J.-H. Evertse, K. Gy\H{o}ry, C. L. Stewart and R. Tijdeman, \href{https://doi.org/10.1017/CBO9780511897184.010}{\emph{$S$-unit equations and their applications}}, in: New Advances in Transcendence Theory, Cambridge Univ. Press, 1988, 110--174; see \href{https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/new-adv-trans-th-1988-2.pdf\#page=13}{\S4, inequality (4.1), p.~122}. The theorem is due to Schmidt and Schlickewei.
+
+\bibitem{sutherland} A. V. Sutherland, \href{https://math.mit.edu/~drew/leopoldt/\#curveperiodsubspace}{\emph{Verification records for formalised statements}}, entry \texttt{CurvePeriodSubspace}.
+
+\bibitem{tanuma} Y. Tanuma, \href{https://koara.lib.keio.ac.jp/xoonips/modules/xoonips/download.php/KO50002002-20195291-0003.pdf?file_id=148414}{\emph{Algebraic independence of the values of Hecke--Mahler series}}, doctoral dissertation, Keio University, 2020, Corollary~1.2.1 and Table~2.1.
+
+\bibitem{tanumaJNT} Y. Tanuma, \href{https://doi.org/10.1016/j.jnt.2019.09.010}{\emph{Algebraic independence of the values of certain series and their derivatives involving the Hecke--Mahler series}}, J. Number Theory \textbf{210} (2020), 231--248.
+
+\end{thebibliography}
+
+\end{document}

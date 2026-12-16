@@ -21,7 +21,7 @@ The test cases illustrate finite identities. They cannot validate a limiting arg
 
 ## Combined run and ternary term check
 
-From this directory, run `python3 -B run_all.py` to test the three scripts above, `verify_ternary.py` and `verify_lu_zheng.py`. The runner also works when called by path from another directory. It compares each result with its corresponding reference file and returns a nonzero status if any script fails or its output differs. The tests never overwrite the reference files.
+From this directory, run `python3 -B run_all.py` to test the three scripts above, `verify_ternary.py`, `verify_lu_zheng.py` and `check_residue.py`. Most cases follow the `verify_<name>.py` convention; the residue case is mapped explicitly to `check_residue.py` and `residue.txt`, the names under which it was deposited. The runner also works when called by path from another directory. It compares each result with its corresponding reference file and returns a nonzero status if any script fails or its output differs. The tests never overwrite the reference files.
 
 The additional ternary test covers the first 4,096 indices with exact integers and fractions. For each j, the integer k given by `(3**j).bit_length() - 1` satisfies 2^k ≤ 3^j < 2^(k+1). Thus a_j = 3^(j−1)/2^k is at least 1/3 in the real absolute value, while its 3-adic valuation is j−1. The real series diverges and the 3-adic series converges. These observations do not by themselves imply transcendence.
 
@@ -44,3 +44,19 @@ index `h`, for a nonempty prefix of either parity.
 The lifts are constructed separately for each finite word. These checks give no
 evidence for the existence of any infinite confined orbit and do not verify the
 Subspace Theorem.
+
+
+## Companion check on Hecke–Mahler residue classes
+
+`check_residue.py` accompanies `paper/hecke-mahler/`, published as
+[doi:10.5281/zenodo.25266884](https://doi.org/10.5281/zenodo.25266884). At the
+slope `log2/log3` it verifies, in exact arithmetic over nine convergents, three
+points and five Euler orders: the exact exceptional indices of the shift by a
+convergent denominator and the identity they satisfy; the residue projection for
+every class with `e` in `{1,2,3,4,6}`, including the twelve tested pairs where
+`n` and `e` share a factor; the necessity of the correction at index zero, shown
+by a negative control that fails without it; and the isolation of a single slot
+by the two congruences on the unimodular coordinates, over 715 coprime pairs.
+
+These are checks of exact finite identities. They do not establish any
+algebraic independence statement, which rests on the proofs in the paper.

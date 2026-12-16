@@ -7,7 +7,10 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-CASES = ("affine", "flp", "additions", "ternary", "lu_zheng")
+CASES = ("affine", "flp", "additions", "ternary", "lu_zheng", "residue")
+# Most cases follow the verify_<name>.py convention; the residue check keeps the
+# script name it was deposited under.
+SCRIPTS = {"residue": "check_residue.py"}
 
 
 def main():
@@ -15,7 +18,7 @@ def main():
         raise SystemExit("Run with assertions enabled, without -O or PYTHONOPTIMIZE.")
     errors = []
     for name in CASES:
-        script = f"verify_{name}.py"
+        script = SCRIPTS.get(name, f"verify_{name}.py")
         reference = ROOT / f"{name}.txt"
         result = subprocess.run(
             [sys.executable, "-B", script], cwd=ROOT,

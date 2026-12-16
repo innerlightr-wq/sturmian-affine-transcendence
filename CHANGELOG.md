@@ -1,5 +1,43 @@
 # Changelog
 
+## Unreleased
+
+### Added — preprint on Hecke–Mahler series at positive algebraic points
+
+**Preprint:** Elias De Jesús (2026), *Algebraic Independence of Hecke–Mahler
+Series and Their Derivatives at Positive Algebraic Points*, Zenodo,
+<https://doi.org/10.5281/zenodo.25266884>. Licensed CC BY 4.0. The PDF in
+`paper/hecke-mahler/` is byte-identical to the deposited file
+(sha256 `6bf446f7ef5dcb89f7157933390dfe5918f4dc8a831a864548a6b3608a5e1cdc`, 584111 bytes).
+
+`paper/hecke-mahler/` contains the preprint (15 pages, CC BY 4.0) and its
+self-contained LaTeX source. For an irrational slope `θ` in `(0,1)`, writing
+`H_θ(z) = Σ ⌊jθ⌋zʲ` and letting `G_s` collect the terms whose index lies in a
+fixed class `s` modulo `e`, it proves joint algebraic independence of the
+residue-class series and all their Euler derivatives at distinct positive
+algebraic points of `(0,1)`. Values alone are covered for every irrational
+slope; the derivative result assumes `log q_{k+1} = o(q_k)`. Theorems 1 to 3
+use the classical Subspace Theorem, and Theorem 4, adjoining `γ = log 2/log 3`,
+also assumes the relative theorem over the field of curve periods. The paper
+relates this to §5 of the main manuscript and records that for quadratic slopes
+the conclusions over the algebraic numbers follow from work of Tanuma.
+
+`verification/check_residue.py` and `verification/residue.txt` were added, and
+`residue` appended to `CASES` in `verification/run_all.py` with an explicit
+script mapping, since this check keeps the name it was deposited under. All six
+checks pass.
+
+### Changed
+
+The README is reorganised around three papers, with a combined index, the new
+DOI badge, citation and BibTeX entry, a section relating the preprint to §5 of
+the manuscript, and an invitation to raise corrections through GitHub Issues.
+The two-paper critical-width comparison is preserved as its own section.
+`CITATION.cff` records the preprint under `identifiers` and `references`, with
+the repository title and description updated; the preferred citation, the
+manuscript's identifiers and the Lu–Zheng entry are unchanged. The licence
+statement lists the preprint's source, PDF and README under CC BY 4.0.
+
 ## v1.1.0 — 15 December 2026
 
 ### Added — companion note on negative rational powers

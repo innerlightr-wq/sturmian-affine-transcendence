@@ -1,16 +1,20 @@
 cff-version: 1.2.0
 message: >-
-  If you use this work, please cite the manuscript given under
-  preferred-citation, not this repository. For the companion note on negative
-  rational powers, cite the entry under references.
+  If you use this work, please cite the relevant paper, not this repository. The
+  manuscript on the critical width for rational powers is under
+  preferred-citation; the companion note on negative rational powers and the
+  preprint on Hecke–Mahler series are the entries under references. Each paper
+  has its own DOI and should be credited separately.
 title: >-
-  Transcendence of Sturmian affine series and the critical width for rational
-  powers — manuscript source and finite checks
+  Sturmian series, rational powers and Hecke–Mahler values — manuscript sources
+  and finite checks
 abstract: >-
-  Supporting repository for the manuscript and its companion note on negative
-  rational powers at the Lu–Zheng width. Contains the LaTeX sources, the built
-  PDFs, and exact finite computations that illustrate identities used in the
-  proofs.
+  Supporting repository for three papers: the manuscript on the critical width
+  for rational powers, the companion note on negative rational powers at the
+  Lu–Zheng width, and the preprint on algebraic independence of Hecke–Mahler
+  series and their derivatives at positive algebraic points. Contains the LaTeX
+  sources, the built PDFs, and exact finite computations that illustrate
+  identities used in the proofs.
 type: software
 version: 1.1.0
 date-released: 2026-12-15
@@ -30,6 +34,10 @@ keywords:
   - Diophantine approximation
   - negative rational base
   - Lu-Zheng width
+  - Hecke-Mahler series
+  - algebraic independence
+  - Euler derivatives
+  - residue classes
 preferred-citation:
   type: manuscript
   title: >-
@@ -64,6 +72,10 @@ identifiers:
     value: 10.5281/zenodo.25241485
     description: >-
       Concept DOI of the companion note, resolving to the latest version
+  - type: doi
+    value: 10.5281/zenodo.25266884
+    description: >-
+      DOI of the published preprint on Hecke–Mahler series (this version)
 references:
   - type: manuscript
     title: Negative Rational Powers at the Lu–Zheng Width
@@ -80,3 +92,21 @@ references:
     notes: >-
       Companion note published on Zenodo; its LaTeX source and PDF are in
       paper/lu-zheng/ of this repository.
+  - type: manuscript
+    title: >-
+      Algebraic Independence of Hecke–Mahler Series and Their Derivatives at
+      Positive Algebraic Points
+    authors:
+      - family-names: De Jesús
+        given-names: Elias
+    year: 2026
+    month: 12
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.25266884
+    url: https://doi.org/10.5281/zenodo.25266884
+    license: CC-BY-4.0
+    notes: >-
+      Preprint published on Zenodo; its LaTeX source and PDF are in
+      paper/hecke-mahler/ of this repository, and its finite check is
+      verification/check_residue.py.
